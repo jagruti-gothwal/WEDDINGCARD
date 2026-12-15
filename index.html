@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jagriti &amp; Anurag — Royal Maroon &amp; Gold 3D Wedding Invitation</title>
+  <meta name="description" content="Royal Wedding Invitation for Ayushmati Jagriti & Chiranjeev Anurag Negi — 6 & 9 March 2027" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="gate-locked">
+  <!-- Top Shimmering Gold Scroll Bar -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Fullscreen Gold Glitter Stars, Bokeh & Rose Petals Canvas -->
+  <canvas id="petal-canvas" aria-hidden="true"></canvas>
+
+  <!-- 3D Royal Velvet Maroon Palace Doors Gate -->
+  <div id="invitation-gate" class="gate-overlay" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="velvet-door door-left" aria-hidden="true">
+      <div class="door-glitter-frame"></div>
+      <div class="door-gold-edge"></div>
+    </div>
+    <div class="velvet-door door-right" aria-hidden="true">
+      <div class="door-glitter-frame"></div>
+      <div class="door-gold-edge"></div>
+    </div>
+
+    <div class="gate-center">
+      <div class="gate-3d-halo" aria-hidden="true">
+        <svg viewBox="0 0 300 300" class="mandala-svg">
+          <defs>
+            <linearGradient id="glitterGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fff4c8" />
+              <stop offset="45%" stop-color="#e3b154" />
+              <stop offset="100%" stop-color="#9e671c" />
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke="url(#glitterGold)" stroke-width="1.2" opacity="0.9">
+            <circle cx="150" cy="150" r="142" stroke-dasharray="2 5" />
+            <circle cx="150" cy="150" r="128" />
+            <circle cx="150" cy="150" r="112" stroke-dasharray="6 4" />
+            <g>
+              <path d="M150,12 C160,34 160,52 150,62 C140,52 140,34 150,12Z" />
+              <path d="M150,12 C160,34 160,52 150,62 C140,52 140,34 150,12Z" transform="rotate(30 150 150)" />
+              <path d="M150,12 C160,34 160,52 150,62 C140,52 140,34 150,12Z" transform="rotate(60 150 150)" />
+              <path d="M150,12 C160,34 160,52 150,62 C140,52 140,34 150,12Z" transform="rotate(90 150 150)" />
+              <path d="M150,12 C160,34 160,52 150,62 C140,52 140,34 150,12Z" transform="rotate(120 150 150)" />
+              <path d="M150,12 C160,34 160,52 150,62 C140,52 140,34 150,12Z" transform="rotate(150 150 150)" />
+              <path d="M150,12 C160,34 160,52 150,62 C140,52 140,34 150,12Z" transform="rotate(180 150 150)" />
+              <path d="M150,12 C160,34 160,52 150,62 C140,52 140,34 150,12Z" transform="rotate(210 150 150)" />
+              <path d="M150,12 C160,34 160,52 150,62 C140,52 140,34 150,12Z" transform="rotate(240 150 150)" />
+              <path d="M150,12 C160,34 160,52 150,62 C140,52 140,34 150,12Z" transform="rotate(270 150 150)" />
+              <path d="M150,12 C160,34 160,52 150,62 C140,52 140,34 150,12Z" transform="rotate(300 150 150)" />
+              <path d="M150,12 C160,34 160,52 150,62 C140,52 140,34 150,12Z" transform="rotate(330 150 150)" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="gate-cream-card">
+        <p class="gate-kicker">|| Shri Ganeshaya Namah ||</p>
+        <div class="gate-wax-seal">J <span>&amp;</span> A</div>
+        <h1 id="gate-title" class="gate-names">Jagriti <em>&amp;</em> Anurag</h1>
+        <p class="gate-date">6 &amp; 9 March 2027 • Mount Abu &amp; Meerut</p>
+
+        <button id="open-with-music" class="glitter-maroon-btn" type="button">
+          <span class="btn-sheen" aria-hidden="true"></span>
+          <span class="seal-note" aria-hidden="true">♪</span>
+          <span>Open Invitation • Heri Pheri</span>
+        </button>
+
+        <button id="open-silent" class="gate-silent-link" type="button">
+          Enter without music
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Side Navigation -->
+  <nav class="side-nav" aria-label="Invitation sections">
+    <a href="#hero" class="side-nav-dot active" data-section="hero"><span>Royal Welcome</span></a>
+    <a href="#couple" class="side-nav-dot" data-section="couple"><span>Couple</span></a>
+    <a href="#events" class="side-nav-dot" data-section="events"><span>Ceremonies</span></a>
+    <a href="#vivah" class="side-nav-dot" data-section="vivah"><span>Wedding</span></a>
+    <a href="#family" class="side-nav-dot" data-section="family"><span>Family</span></a>
+    <a href="#rsvp" class="side-nav-dot" data-section="rsvp"><span>Contact</span></a>
+  </nav>
+
+  <!-- Floating Glitter Maroon & Gold Music Dock -->
+  <aside id="music-dock" class="music-dock" aria-label="Music controls">
+    <button id="music-toggle-btn" class="music-pill" type="button" aria-pressed="false" title="Play or Pause Music">
+      <span class="eq-bars" id="eq-bars" aria-hidden="true">
+        <i></i><i></i><i></i><i></i>
+      </span>
+      <span class="music-pill-text">
+        <strong id="track-title">Heri Pheri (Garhwali Song)</strong>
+        <small id="track-sub">Maangal Geet • Paused</small>
+      </span>
+    </button>
+    <div class="music-controls-drawer" id="music-drawer">
+      <button id="prev-track-btn" class="icon-btn" type="button" title="Previous Song" aria-label="Previous Song">◀</button>
+      <button id="next-track-btn" class="icon-btn" type="button" title="Next Song" aria-label="Next Song">▶</button>
+      <label class="volume-wrap" title="Volume">
+        <span aria-hidden="true">🔊</span>
+        <input id="volume-slider" type="range" min="0" max="100" value="72" aria-label="Music volume" />
+      </label>
+      <label class="icon-btn mp3-upload-btn" title="Load custom MP3 (e.g. Heri Pheri MP3)">
+        ♫
+        <input id="custom-audio-input" type="file" accept="audio/*" hidden />
+      </label>
+      <button id="petals-toggle-btn" class="icon-btn active" type="button" title="Toggle Glitter &amp; Petals" aria-label="Toggle Glitter & Petals">✨</button>
+    </div>
+  </aside>
+
+  <!-- Royal Velvet Maroon Backdrop -->
+  <div class="royal-maroon-world">
+    <!-- Hanging Shimmering Gold Toran & Bells -->
+    <div class="toran-header" aria-hidden="true">
+      <svg class="toran-svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="toranGlitter" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#b97d2c" />
+            <stop offset="50%" stop-color="#fff0bc" />
+            <stop offset="100%" stop-color="#b97d2c" />
+          </linearGradient>
+        </defs>
+        <path d="M0,8 Q150,70 300,12 Q450,70 600,12 Q750,70 900,12 Q1050,70 1200,8" fill="none" stroke="url(#toranGlitter)" stroke-width="2.5" />
+        <path d="M0,14 Q150,80 300,18 Q450,80 600,18 Q750,80 900,18 Q1050,80 1200,14" fill="none" stroke="#ffdf8e" stroke-width="1.2" stroke-dasharray="3 6" opacity="0.75" />
+        <g class="bell-drop">
+          <circle cx="150" cy="45" r="6" fill="#ffd97d" />
+          <path d="M143,66 L157,66 L153,53 L147,53 Z" fill="#e2a847" />
+        </g>
+        <g class="bell-drop bell-delay-1">
+          <circle cx="450" cy="45" r="6" fill="#ffd97d" />
+          <path d="M443,66 L457,66 L453,53 L447,53 Z" fill="#e2a847" />
+        </g>
+        <g class="bell-drop bell-delay-2">
+          <circle cx="750" cy="45" r="6" fill="#ffd97d" />
+          <path d="M743,66 L757,66 L753,53 L747,53 Z" fill="#e2a847" />
+        </g>
+        <g class="bell-drop">
+          <circle cx="1050" cy="45" r="6" fill="#ffd97d" />
+          <path d="M1043,66 L1057,66 L1053,53 L1047,53 Z" fill="#e2a847" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- SCENE 1: 3D CREAM & GLITTER HERO PALACE CARD -->
+    <section id="hero" class="scene hero-scene section-anchor">
+      <div class="cream-palace-card tilt-3d reveal" data-anim="3d-rise">
+        <div class="card-glitter-sheen" aria-hidden="true"></div>
+
+        <!-- Top Shloka & Rotating 3D Ganesha Crest -->
+        <div class="shloka-row">
+          <div class="shloka-side">
+            <p>Vakratunda Mahakaya</p>
+            <p>Suryakoti Samaprabha,</p>
+          </div>
+
+          <div class="ganesha-3d-orb" id="ganesha-medallion">
+            <div class="orb-ring-spin" aria-hidden="true"></div>
+            <svg class="ganesha-svg" viewBox="0 0 180 180" role="img" aria-label="Shri Ganeshaya Namah">
+              <defs>
+                <linearGradient id="ganeshGlitter" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f7dc96" />
+                  <stop offset="50%" stop-color="#a56722" />
+                  <stop offset="100%" stop-color="#5d111a" />
+                </linearGradient>
+              </defs>
+              <circle cx="90" cy="90" r="76" fill="none" stroke="url(#ganeshGlitter)" stroke-width="1.3" stroke-dasharray="3 4" />
+              <path d="M72 48 C76 34 84 26 90 19 C96 26 104 34 108 48 Z" fill="url(#ganeshGlitter)" />
+              <path d="M66 53 Q90 44 114 53 Q110 58 90 56 Q70 58 66 53 Z" fill="url(#ganeshGlitter)" />
+              <circle cx="90" cy="25" r="3" fill="#fff5cf" />
+              <path d="M63 62 C41 56 32 76 42 94 C49 106 60 102 64 90" fill="none" stroke="url(#ganeshGlitter)" stroke-width="4" stroke-linecap="round" />
+              <path d="M117 62 C139 56 148 76 138 94 C131 106 120 102 116 90" fill="none" stroke="url(#ganeshGlitter)" stroke-width="4" stroke-linecap="round" />
+              <path d="M65 65 C65 51 115 51 115 65 C118 82 110 95 99 101" fill="none" stroke="url(#ganeshGlitter)" stroke-width="3.5" stroke-linecap="round" />
+              <path d="M65 65 C62 82 70 95 81 101" fill="none" stroke="url(#ganeshGlitter)" stroke-width="3.5" stroke-linecap="round" />
+              <path d="M87 58 L90 67 L93 58" fill="none" stroke="#8b1724" stroke-width="2.2" stroke-linecap="round" />
+              <circle cx="90" cy="69" r="2.2" fill="#8b1724" />
+              <path d="M73 72 Q78 68 83 72" fill="none" stroke="url(#ganeshGlitter)" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M97 72 Q102 68 107 72" fill="none" stroke="url(#ganeshGlitter)" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M88 76 C88 92 78 102 82 114 C85 123 98 124 103 116 C106 111 101 106 96 109" fill="none" stroke="url(#ganeshGlitter)" stroke-width="4.8" stroke-linecap="round" />
+              <path d="M60 112 C56 128 68 144 90 144 C112 144 124 128 120 112" fill="none" stroke="url(#ganeshGlitter)" stroke-width="3.4" stroke-linecap="round" />
+              <path d="M52 146 Q90 160 128 146" fill="none" stroke="url(#ganeshGlitter)" stroke-width="3.2" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <div class="shloka-side">
+            <p>Nirvighnam Kuru Me Deva</p>
+            <p>Sarva-Karyeshu Sarvada.</p>
+          </div>
+        </div>
+
+        <p class="maroon-kicker">Shri Ganeshaya Namah • Royal Wedding Invitation</p>
+
+        <h1 class="hero-glitter-names">
+          <span class="gold-glitter-text">Jagriti</span>
+          <span class="maroon-amp">&amp;</span>
+          <span class="gold-glitter-text">Anurag</span>
+        </h1>
+
+        <p class="hero-blessing">
+          With the boundless grace of the Almighty and the divine blessings of <strong>Kuldevi Bijasan Mataji</strong>
+        </p>
+
+        <!-- 3D Interactive Jharokha Couple Showcase -->
+        <div class="jharokha-3d-stage" id="portrait-parallax">
+          <div class="jharokha-3d-ring" aria-hidden="true"></div>
+          <div class="jharokha-cream-arch tilt-3d-inner">
+            <div class="jharokha-glow" aria-hidden="true"></div>
+            <img src="assets/couple.png" alt="Portrait of Jagriti and Anurag Negi" class="hero-couple-img" />
+          </div>
+        </div>
+
+        <div class="hero-date-ribbon">
+          <span>6 &amp; 9 March 2027</span>
+          <i>✦</i>
+          <span>Mount Abu &amp; Meerut Cantt</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 2: 3D BRIDE & GROOM CREAM PAVILIONS + GLITTER COUNTDOWN -->
+    <section id="couple" class="scene couple-scene section-anchor">
+      <div class="scene-heading reveal" data-anim="3d-rise">
+        <p class="gold-eyebrow">The Sacred Union</p>
+        <h2 class="glitter-heading">Two Hearts, One Forever</h2>
+      </div>
+
+      <div class="union-3d-grid">
+        <article class="cream-3d-card tilt-3d reveal" data-anim="3d-left">
+          <div class="card-glitter-sheen" aria-hidden="true"></div>
+          <span class="maroon-badge">The Bride</span>
+          <h3>Ayushmati Jagriti</h3>
+          <div class="gold-rule"></div>
+          <p><strong>Daughter of</strong><br />Smt. Lata Devi &amp; Late Shri Kamlesh Gothwal</p>
+          <p><strong>Granddaughter of</strong><br />Late Shri Laxman Ji Gothwal &amp; Late Smt. Kesar Devi</p>
+          <p class="city-pill">Akshay Guest House, Akshay Colony<br />Mount Abu (Rajasthan)</p>
+        </article>
+
+        <div class="sang-3d-crest reveal" data-anim="3d-flip" data-delay="120">
+          <div class="crest-coin">
+            <span>Weds</span>
+          </div>
+        </div>
+
+        <article class="cream-3d-card tilt-3d reveal" data-anim="3d-right">
+          <div class="card-glitter-sheen" aria-hidden="true"></div>
+          <span class="maroon-badge">The Groom</span>
+          <h3>Chiranjeev Anurag Negi</h3>
+          <div class="gold-rule"></div>
+          <p><strong>Son of</strong><br />Smt. Ragini Negi &amp; Shri Vikram Singh Negi</p>
+          <p><strong>Grandson of</strong><br />Late Shri Kundan Singh Negi &amp; Late Smt. Sundara Devi</p>
+          <p class="city-pill">Village Balma, Dist. Tehri Garhwal<br />(Uttarakhand)</p>
+        </article>
+      </div>
+
+      <p class="maroon-prose reveal" data-anim="3d-rise" data-delay="120">
+        “On this joyous occasion of their holy union, we cordially invite you and your family to grace the celebration
+        and shower the bride and groom with your love and blessings. Your gracious presence will be a source of immense joy and honour for us.”
+      </p>
+
+      <!-- 3D Glittering Maroon & Gold Countdown -->
+      <div class="countdown-3d-box reveal" data-anim="3d-flip" data-delay="150">
+        <p class="cd-title">Auspicious Muhurat • Tuesday, 9 March 2027</p>
+        <div class="cd-3d-row" id="countdown-grid" aria-live="polite">
+          <div class="cd-cube"><span id="cd-days">--</span><small>Days</small></div>
+          <div class="cd-cube"><span id="cd-hours">--</span><small>Hours</small></div>
+          <div class="cd-cube"><span id="cd-mins">--</span><small>Minutes</small></div>
+          <div class="cd-cube"><span id="cd-secs">--</span><small>Seconds</small></div>
+        </div>
+        <button id="save-date-btn" class="cream-gold-btn" type="button">
+          📅 Save the Date
+        </button>
+      </div>
+    </section>
+
+    <!-- SCENE 3: 3D CEREMONIES (Haldi & Mehndi/Sangeet) -->
+    <section id="events" class="scene events-scene section-anchor">
+      <div class="events-watermark" id="watermark-parallax" aria-hidden="true">
+        <img src="assets/couple.png" alt="" />
+      </div>
+
+      <div class="scene-heading reveal" data-anim="3d-rise">
+        <p class="gold-eyebrow">Saturday, 6 March 2027 • Mount Abu</p>
+        <h2 class="glitter-heading">Auspicious Ceremonies</h2>
+      </div>
+
+      <div class="ceremonies-3d-grid">
+        <article class="cream-3d-card ceremony-card tilt-3d reveal" data-anim="3d-left">
+          <div class="card-glitter-sheen" aria-hidden="true"></div>
+          <div class="ceremony-art float-gentle">
+            <img src="assets/haldi.png" alt="Haldi Ceremony" />
+          </div>
+          <span class="maroon-badge">11:00 AM</span>
+          <h3>Haldi Ceremony</h3>
+          <p class="ceremony-date">Saturday, 6 March 2027</p>
+        </article>
+
+        <article class="cream-3d-card ceremony-card tilt-3d reveal" data-anim="3d-right">
+          <div class="card-glitter-sheen" aria-hidden="true"></div>
+          <div class="ceremony-art float-gentle-alt">
+            <img src="assets/mehndi.png" alt="Mehndi &amp; Sangeet Ceremony" />
+          </div>
+          <span class="maroon-badge">4:00 PM &amp; 6:00 PM</span>
+          <h3>Mehndi &amp; Sangeet</h3>
+          <p class="ceremony-date">Saturday, 6 March 2027</p>
+          <p class="ceremony-sub">Mehndi – 4:00 PM • Sangeet – 6:00 PM Onwards</p>
+        </article>
+      </div>
+
+      <div class="venue-cream-strip reveal" data-anim="3d-rise" data-delay="120">
+        <div>
+          <span class="maroon-badge">Ceremony Venue</span>
+          <h4>Akshay Guest House</h4>
+          <p>Akshay Colony, Manch Gaon, Mount Abu (Rajasthan)</p>
+        </div>
+        <a
+          class="glitter-maroon-btn compact"
+          href="https://www.google.com/maps/search/?api=1&query=Akshay+Guest+House+Akshay+Colony+Manch+Gaon+Mount+Abu+Rajasthan"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          📍 View on Google Maps
+        </a>
+      </div>
+    </section>
+
+    <!-- SCENE 4: 3D GRAND WEDDING MANDAP (Marching Palkis + Gold Cream Pavilion) -->
+    <section id="vivah" class="scene vivah-scene section-anchor">
+      <div class="scene-heading reveal" data-anim="3d-rise">
+        <p class="gold-eyebrow">Tuesday, 9 March 2027 • Meerut Cantt</p>
+        <h2 class="glitter-heading">Shubh Vivah Ceremony</h2>
+      </div>
+
+      <div class="cream-mandap-stage reveal" data-anim="3d-flip">
+        <div class="palki-col reveal" data-anim="palki-left">
+          <img src="assets/palki-left.png" alt="Shehnai and Palki Procession" class="palki-img sway-doli" />
+        </div>
+
+        <div class="mandap-core">
+          <span class="mandap-date-pill">Tuesday, 9 March 2027</span>
+          <div class="mandap-times">
+            <div>
+              <small>Baraat Arrival</small>
+              <strong>8:00 PM</strong>
+            </div>
+            <div>
+              <small>Wedding Dinner (Pritibhoj)</small>
+              <strong>8:00 PM</strong>
+            </div>
+          </div>
+          <div class="gold-rule"></div>
+          <span class="maroon-badge">Wedding Venue</span>
+          <h4>Gurukul Garden</h4>
+          <p class="mandap-address">Near Sai Baba Mandir, Boundary Road,<br />Meerut Cantt (Uttar Pradesh)</p>
+          <a
+            class="glitter-maroon-btn compact"
+            href="https://www.google.com/maps/search/?api=1&query=Gurukul+Garden+Near+Sai+Baba+Mandir+Boundary+Road+Meerut+Cantt+Uttar+Pradesh"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            📍 View on Google Maps
+          </a>
+        </div>
+
+        <div class="palki-col reveal" data-anim="palki-right">
+          <img src="assets/palki-right.png" alt="Royal Doli and Shehnai Procession" class="palki-img sway-doli-alt" />
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 5: ROYAL CREAM FAMILY CARDS & KIDS KEEPSAKE -->
+    <section id="family" class="scene family-scene section-anchor">
+      <div class="scene-heading reveal" data-anim="3d-rise">
+        <p class="gold-eyebrow">With Warm Regards</p>
+        <h2 class="glitter-heading">The Gothwal Family</h2>
+        <p class="hosts-sub">Smt. Lata Gothwal &amp; Late Shri Kamlesh Gothwal and the entire Gothwal Family</p>
+      </div>
+
+      <div class="family-3d-grid">
+        <article class="cream-3d-card fam-card tilt-3d reveal" data-anim="3d-rise" data-delay="40">
+          <h4>Welcoming You</h4>
+          <ul>
+            <li>Vimala Devi – Kiran Kumar Gothwal</li>
+            <li>Mamta – Late Dr. Dinesh Gothwal</li>
+            <li>Shivangi – Dr. Rakesh Gothwal</li>
+          </ul>
+        </article>
+
+        <article class="cream-3d-card fam-card tilt-3d reveal" data-anim="3d-rise" data-delay="100">
+          <h4>Special Inviters</h4>
+          <ul>
+            <li>Kanta – Mahendra Arya</li>
+            <li>Harsha – Anil Chawand</li>
+            <li>Sangeeta – Arvind Kunwal</li>
+            <li>Juhi – Rakesh Verma</li>
+            <li>Vedika – Prem Patel</li>
+          </ul>
+        </article>
+
+        <article class="cream-3d-card fam-card tilt-3d reveal" data-anim="3d-rise" data-delay="160">
+          <h4>With Love</h4>
+          <p>Tanmay, Bhavya, Tushar, Deepan, Bhavin &amp; Ayan</p>
+        </article>
+
+        <article class="cream-3d-card fam-card tilt-3d reveal" data-anim="3d-rise" data-delay="220">
+          <h4>From the Maternal Family</h4>
+          <p>
+            Blessings of Nana-Nani, affection of Mama-Mausi —
+            this auspicious celebration is adorned by the loving bonds of the maternal family.
+          </p>
+        </article>
+      </div>
+
+      <div class="kids-glitter-card reveal" data-anim="3d-flip" data-delay="120">
+        <span class="maroon-badge">Little Ones’ Special Request</span>
+        <p class="kids-quote">“Please do come to our Masi’s wedding!”</p>
+        <p class="kids-names">With Love – Kiyona (Koo), Manasyu (Miko), Nyomi (Nini) &amp; Shreyansh (Ruru)</p>
+      </div>
+    </section>
+
+    <!-- SCENE 6: CLOSING & CONTACT -->
+    <footer id="rsvp" class="scene closing-scene section-anchor">
+      <div class="cream-closing-card reveal" data-anim="3d-rise">
+        <p class="closing-script">Awaiting Your Presence</p>
+        <p class="closing-sub">Looking forward to your affectionate presence and blessings</p>
+
+        <div class="contact-pills">
+          <a class="maroon-contact-pill" href="tel:+918619286327">📞 Tanmay – 8619286327</a>
+          <a class="maroon-contact-pill" href="tel:+919057221130">📞 Rakesh – 9057221130</a>
+        </div>
+
+        <div class="wa-row">
+          <a
+            class="glitter-maroon-btn compact"
+            href="https://wa.me/918619286327?text=Warm%20greetings!%20Sending%20heartiest%20congratulations%20and%20blessings%20for%20Jagriti%20%26%20Anurag%27s%20wedding!"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            💬 WhatsApp Tanmay
+          </a>
+          <a
+            class="glitter-maroon-btn compact"
+            href="https://wa.me/919057221130?text=Warm%20greetings!%20Sending%20heartiest%20congratulations%20and%20blessings%20for%20Jagriti%20%26%20Anurag%27s%20wedding!"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            💬 WhatsApp Rakesh
+          </a>
+        </div>
+
+        <p class="footer-monogram">J &amp; A • 09 · 03 · 2027</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/music.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
