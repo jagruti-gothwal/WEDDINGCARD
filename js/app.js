@@ -13,6 +13,8 @@
   const footerMusicBtn = document.getElementById('footer-music-btn');
   const footerTrackNameEl = document.getElementById('footer-track-name');
   const footerVinylEl = document.getElementById('footer-vinyl');
+  const footerTonearmEl = document.getElementById('footer-tonearm');
+  const turntableDeck = document.getElementById('turntable-deck');
   const prevTrackBtn = document.getElementById('prev-track-btn');
   const nextTrackBtn = document.getElementById('next-track-btn');
   const volumeSlider = document.getElementById('volume-slider');
@@ -36,6 +38,9 @@
     if (footerVinylEl) {
       footerVinylEl.classList.toggle('spinning', state.isPlaying);
     }
+    if (footerTonearmEl) {
+      footerTonearmEl.classList.toggle('engaged', state.isPlaying);
+    }
     eqBars.classList.toggle('playing', state.isPlaying);
     musicToggleBtn.setAttribute('aria-pressed', String(state.isPlaying));
   }
@@ -52,6 +57,9 @@
         music.play();
       }
     });
+  }
+  if (turntableDeck) {
+    turntableDeck.addEventListener('click', () => music.toggle());
   }
   prevTrackBtn.addEventListener('click', () => music.switchTrack(-1));
   nextTrackBtn.addEventListener('click', () => music.switchTrack(1));
