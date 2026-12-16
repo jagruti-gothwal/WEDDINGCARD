@@ -4,9 +4,15 @@
   const music = new window.WeddingMusicEngine();
 
   const gate = document.getElementById('invitation-gate');
+  const envelopeWrapper = document.getElementById('envelope-wrapper');
+  const tapSealTrigger = document.getElementById('tap-seal-trigger');
   const openWithMusicBtn = document.getElementById('open-with-music');
   const openSilentBtn = document.getElementById('open-silent');
+  const replayEnvelopeBtn = document.getElementById('replay-envelope-btn');
   const musicToggleBtn = document.getElementById('music-toggle-btn');
+  const footerMusicBtn = document.getElementById('footer-music-btn');
+  const footerTrackNameEl = document.getElementById('footer-track-name');
+  const footerVinylEl = document.getElementById('footer-vinyl');
   const prevTrackBtn = document.getElementById('prev-track-btn');
   const nextTrackBtn = document.getElementById('next-track-btn');
   const volumeSlider = document.getElementById('volume-slider');
@@ -15,10 +21,8 @@
   const eqBars = document.getElementById('eq-bars');
   const trackTitleEl = document.getElementById('track-title');
   const trackSubEl = document.getElementById('track-sub');
-  const progressBar = document.getElementById('scroll-progress-bar');
   const portraitParallax = document.getElementById('portrait-parallax');
   const watermarkParallax = document.getElementById('watermark-parallax');
-  const ganeshaMedallion = document.getElementById('ganesha-medallion');
 
   // ---------- Music UI Sync ----------
   function syncMusicUI(state) {
@@ -26,6 +30,12 @@
     trackSubEl.textContent = state.isPlaying
       ? state.track.subtitle + ' • Playing'
       : state.track.subtitle + ' • Paused';
+    if (footerTrackNameEl) {
+      footerTrackNameEl.textContent = state.track.title + (state.isPlaying ? ' • Now Playing' : '');
+    }
+    if (footerVinylEl) {
+      footerVinylEl.classList.toggle('spinning', state.isPlaying);
+    }
     eqBars.classList.toggle('playing', state.isPlaying);
     musicToggleBtn.setAttribute('aria-pressed', String(state.isPlaying));
   }
@@ -33,58 +43,32 @@
   music.onChange = syncMusicUI;
   syncMusicUI({ isPlaying: false, track: music.getCurrentTrack() });
 
-  musicToggleBtn.addEventListener('click', () => {
-    music.toggle();
-  });
-
-  prevTrackBtn.addEventListener('click', () => {
-    music.switchTrack(-1);
-    if (!music.isPlaying) music.play();
-  });
-
-  nextTrackBtn.addEventListener('click', () => {
-    music.switchTrack(1);
-    if (!music.isPlaying) music.play();
-  });
-
-  volumeSlider.addEventListener('input', (e) => {
-    music.setVolume(Number(e.target.value));
-  });
+  musicToggleBtn.addEventListener('click', () => music.toggle());
+  if (footerMusicBtn) {
+    footerMusicBtn.addEventListener('click', () => {
+      if (music.isPlaying) {
+        music.switchTrack(1);
+      } else {
+        music.play();
+      }
+    });
+  }
+  prevTrackBtn.addEventListener('click', () => music.switchTrack(-1));
+  nextTrackBtn.addEventListener('click', () => music.switchTrack(1));
+  volumeSlider.addEventListener('input', (e) => music.setVolume(Number(e.target.value)));
 
   if (customAudioInput) {
     customAudioInput.addEventListener('change', (e) => {
       const file = e.target.files && e.target.files[0];
-      if (file) {
-        music.loadCustomFile(file);
-      }
+      if (file) music.loadCustomFile(file);
     });
   }
 
-  // ---------- Interactive 3D Mouse Tilt & Specular Glitter Sheen ----------
+  // ---------- Rose Petals & Soft Gold Shimmer Canvas ----------
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reduceMotion) {
-    const tiltCards = Array.from(document.querySelectorAll('.tilt-3d'));
-    tiltCards.forEach((card) => {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const px = (e.clientX - rect.left) / rect.width;
-        const py = (e.clientY - rect.top) / rect.height;
-        const rx = (0.5 - py) * 7;
-        const ry = (px - 0.5) * 9;
-        card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
-        card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
-        card.style.transform = `perspective(1100px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateZ(8px)`;
-      });
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = '';
-      });
-    });
-  }
-
-  // ---------- Gold Glitter Stars, Bokeh & Rose Petals Canvas ----------
   const canvas = document.getElementById('petal-canvas');
   const ctx = canvas.getContext('2d');
-  let effectsEnabled = !reduceMotion;
+  let petalsEnabled = !reduceMotion;
   let scrollBoost = 0;
 
   function resizeCanvas() {
@@ -96,143 +80,161 @@
   resizeCanvas();
   window.addEventListener('resize', resizeCanvas);
 
-  function createParticle(startRandomY) {
-    const roll = Math.random();
-    const kind = roll < 0.45 ? 'star' : roll < 0.72 ? 'bokeh' : 'petal';
+  const PETAL_COLORS = [
+    'rgba(232, 148, 182, 0.72)', // Blush pink petal
+    'rgba(202, 174, 232, 0.68)', // Soft lavender petal
+    'rgba(244, 198, 214, 0.72)', // Pale rose petal
+    'rgba(229, 198, 178, 0.62)'  // Rose-gold shimmer
+  ];
+
+  function createPetal(startRandomY) {
+    const isSparkle = Math.random() < 0.25;
     return {
-      kind,
+      isSparkle,
       x: Math.random() * window.innerWidth,
       y: startRandomY ? Math.random() * window.innerHeight : -20 - Math.random() * 60,
-      size: kind === 'star' ? 2.5 + Math.random() * 4.5 : kind === 'bokeh' ? 3 + Math.random() * 5 : 5 + Math.random() * 6,
-      speedY: kind === 'petal' ? 0.55 + Math.random() * 0.9 : 0.25 + Math.random() * 0.65,
+      size: isSparkle ? 1.8 + Math.random() * 2 : 5 + Math.random() * 5.2,
+      speedY: isSparkle ? 0.25 + Math.random() * 0.45 : 0.55 + Math.random() * 0.85,
       speedX: (Math.random() - 0.5) * 0.45,
-      swayAmp: 0.3 + Math.random() * 0.6,
-      swayFreq: 0.012 + Math.random() * 0.02,
+      swayAmp: 0.35 + Math.random() * 0.65,
+      swayFreq: 0.012 + Math.random() * 0.018,
       phase: Math.random() * Math.PI * 2,
-      twinkleSpeed: 0.04 + Math.random() * 0.06,
       angle: Math.random() * Math.PI * 2,
       spin: (Math.random() - 0.5) * 0.03,
-      color: kind === 'petal'
-        ? (Math.random() < 0.5 ? 'rgba(175, 28, 46, 0.72)' : 'rgba(245, 195, 92, 0.75)')
-        : 'rgba(255, 234, 168, 0.9)'
+      color: isSparkle
+        ? 'rgba(225, 185, 110, 0.72)'
+        : PETAL_COLORS[Math.floor(Math.random() * PETAL_COLORS.length)]
     };
   }
 
-  const particles = Array.from({ length: 65 }, () => createParticle(true));
+  const petals = Array.from({ length: 26 }, () => createPetal(true));
 
-  function burstGlitter(count) {
-    if (!effectsEnabled) return;
+  function burstPetals(count) {
+    if (!petalsEnabled) return;
     for (let i = 0; i < count; i++) {
-      const p = createParticle(false);
-      p.y = window.innerHeight * (0.25 + Math.random() * 0.35);
-      p.x = window.innerWidth * (0.2 + Math.random() * 0.6);
-      p.speedY = 0.8 + Math.random() * 1.6;
-      p.speedX = (Math.random() - 0.5) * 3.8;
-      particles.push(p);
+      const p = createPetal(false);
+      p.y = window.innerHeight * (0.28 + Math.random() * 0.28);
+      p.x = window.innerWidth * (0.25 + Math.random() * 0.5);
+      p.speedY = 0.7 + Math.random() * 1.4;
+      p.speedX = (Math.random() - 0.5) * 3.2;
+      petals.push(p);
     }
-    if (particles.length > 130) {
-      particles.splice(0, particles.length - 130);
-    }
+    if (petals.length > 72) petals.splice(0, petals.length - 72);
   }
 
-  function drawFourPointStar(x, y, r, alpha) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.globalAlpha = alpha;
-    ctx.fillStyle = '#fff2be';
-    ctx.beginPath();
-    ctx.moveTo(0, -r * 1.6);
-    ctx.quadraticCurveTo(0, 0, r * 1.6, 0);
-    ctx.quadraticCurveTo(0, 0, 0, r * 1.6);
-    ctx.quadraticCurveTo(0, 0, -r * 1.6, 0);
-    ctx.quadraticCurveTo(0, 0, 0, -r * 1.6);
-    ctx.fill();
-    ctx.restore();
-  }
-
-  function animateCanvas() {
+  function animatePetals() {
     ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-    if (effectsEnabled) {
+    if (petalsEnabled) {
       scrollBoost *= 0.92;
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
+      for (let i = 0; i < petals.length; i++) {
+        const p = petals[i];
         p.phase += p.swayFreq;
         p.x += p.speedX + Math.sin(p.phase) * p.swayAmp;
-        p.y += p.speedY + scrollBoost * 0.36;
+        p.y += p.speedY + scrollBoost * 0.34;
         p.angle += p.spin;
 
         if (p.y > window.innerHeight + 25) {
-          particles[i] = createParticle(false);
+          petals[i] = createPetal(false);
           continue;
         }
 
-        if (p.kind === 'star') {
-          const alpha = 0.3 + 0.65 * Math.abs(Math.sin(p.phase * 2.5));
-          drawFourPointStar(p.x, p.y, p.size, alpha);
-        } else if (p.kind === 'bokeh') {
-          ctx.save();
-          ctx.globalAlpha = 0.25 + 0.25 * Math.sin(p.phase * 2);
-          ctx.fillStyle = p.color;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle);
+        ctx.fillStyle = p.color;
+        if (p.isSparkle) {
           ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.arc(0, 0, p.size, 0, Math.PI * 2);
           ctx.fill();
-          ctx.restore();
         } else {
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.angle);
-          ctx.fillStyle = p.color;
           ctx.beginPath();
           ctx.moveTo(0, -p.size);
-          ctx.bezierCurveTo(p.size * 0.85, -p.size * 0.35, p.size * 0.75, p.size * 0.75, 0, p.size);
-          ctx.bezierCurveTo(-p.size * 0.75, p.size * 0.75, -p.size * 0.85, -p.size * 0.35, 0, -p.size);
+          ctx.bezierCurveTo(p.size * 0.85, -p.size * 0.3, p.size * 0.75, p.size * 0.75, 0, p.size);
+          ctx.bezierCurveTo(-p.size * 0.75, p.size * 0.75, -p.size * 0.85, -p.size * 0.3, 0, -p.size);
           ctx.fill();
-          ctx.restore();
         }
+        ctx.restore();
       }
     }
-    window.requestAnimationFrame(animateCanvas);
+    window.requestAnimationFrame(animatePetals);
   }
-  window.requestAnimationFrame(animateCanvas);
+  window.requestAnimationFrame(animatePetals);
 
   petalsToggleBtn.addEventListener('click', () => {
-    effectsEnabled = !effectsEnabled;
-    petalsToggleBtn.classList.toggle('active', effectsEnabled);
-    if (!effectsEnabled) {
-      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-    }
+    petalsEnabled = !petalsEnabled;
+    petalsToggleBtn.classList.toggle('active', petalsEnabled);
+    if (!petalsEnabled) ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
   });
 
-  // ---------- 3D Velvet Door Opening ----------
+  // ---------- 3D Scalloped Gatefold Unsealing & Cordial Prelude Reveal ----------
+  let isOpening = false;
   function openInvitation(withAudio) {
-    if (withAudio) {
-      music.playTempleChime();
-      window.setTimeout(() => music.play(), 280);
-    }
-    gate.classList.add('opening');
-    document.body.classList.remove('gate-locked');
-    burstGlitter(40);
+    if (isOpening) return;
+    isOpening = true;
 
+    if (withAudio) music.play();
+
+    // Beat 1: Break JG seal, swing 3D embossed scalloped doors open outward
+    gate.classList.add('opening');
+    burstPetals(30);
+
+    // Beat 2: Slide away top/bottom pocket flaps to showcase Cordially Invited linen prelude
     window.setTimeout(() => {
-      gate.classList.add('opened');
+      gate.classList.add('card-emerge');
+      burstPetals(18);
+    }, 950);
+
+    // Beat 3: Dissolve smoothly into Main Wedding Suite (Jhoola Arch Hero)
+    window.setTimeout(() => {
+      gate.classList.add('fading-out');
+      document.body.classList.remove('gate-locked');
+      window.scrollTo({ top: 0, behavior: 'instant' });
       triggerVisibleReveals();
-    }, 1150);
+      isOpening = false;
+    }, 2050);
   }
 
-  openWithMusicBtn.addEventListener('click', () => openInvitation(true));
-  openSilentBtn.addEventListener('click', () => openInvitation(false));
+  openWithMusicBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    openInvitation(true);
+  });
+  if (envelopeWrapper) {
+    envelopeWrapper.addEventListener('click', () => openInvitation(true));
+  }
+  if (tapSealTrigger) {
+    tapSealTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openInvitation(true);
+    });
+  }
+  openSilentBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    openInvitation(false);
+  });
 
-  // ---------- Scroll Reveal Choreography ----------
+  if (replayEnvelopeBtn) {
+    replayEnvelopeBtn.addEventListener('click', () => {
+      gate.classList.remove('opening', 'card-emerge', 'fading-out');
+      document.body.classList.add('gate-locked');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    });
+  }
+
+  // ---------- Scroll Reveal & Loop Timeline Drawing ----------
   const revealEls = Array.from(document.querySelectorAll('.reveal'));
+  const journeyBand = document.querySelector('.journey-band');
+
   const revealObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           const el = entry.target;
-          const delay = Number(el.dataset.delay || 0);
-          window.setTimeout(() => {
-            el.classList.add('is-visible');
-          }, delay);
+          if (el.classList.contains('journey-band')) {
+            el.classList.add('route-drawn');
+          } else {
+            const delay = Number(el.dataset.delay || 0);
+            window.setTimeout(() => el.classList.add('is-visible'), delay);
+          }
           revealObserver.unobserve(el);
         }
       });
@@ -241,6 +243,7 @@
   );
 
   revealEls.forEach((el) => revealObserver.observe(el));
+  if (journeyBand) revealObserver.observe(journeyBand);
 
   function triggerVisibleReveals() {
     revealEls.forEach((el) => {
@@ -252,9 +255,7 @@
     });
   }
 
-  // ---------- Scroll Progress, 3D Parallax & Active Nav ----------
-  const sections = Array.from(document.querySelectorAll('.section-anchor'));
-  const navDots = Array.from(document.querySelectorAll('.side-nav-dot'));
+  // ---------- Smooth Parallax on Scroll ----------
   let lastScrollY = window.scrollY;
   let scrollRafPending = false;
 
@@ -263,43 +264,21 @@
     const scrollY = window.scrollY;
     const delta = Math.abs(scrollY - lastScrollY);
     lastScrollY = scrollY;
-    scrollBoost = Math.min(9, scrollBoost + delta * 0.05);
-
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const progress = Math.min(100, Math.max(0, (scrollY / maxScroll) * 100));
-    progressBar.style.width = progress.toFixed(2) + '%';
+    scrollBoost = Math.min(8, scrollBoost + delta * 0.045);
 
     if (portraitParallax) {
       const rect = portraitParallax.getBoundingClientRect();
       const centerOffset = (rect.top + rect.height / 2 - window.innerHeight / 2) / window.innerHeight;
-      const shiftY = Math.max(-18, Math.min(18, centerOffset * -22));
-      const tiltX = Math.max(-6, Math.min(6, centerOffset * 8));
-      portraitParallax.style.transform = `perspective(900px) translateY(${shiftY.toFixed(1)}px) rotateX(${tiltX.toFixed(2)}deg)`;
+      const shiftY = Math.max(-14, Math.min(14, centerOffset * -18));
+      portraitParallax.style.transform = `translateY(${shiftY.toFixed(1)}px)`;
     }
 
     if (watermarkParallax) {
       const rect = watermarkParallax.getBoundingClientRect();
       const centerOffset = (rect.top + rect.height / 2 - window.innerHeight / 2) / window.innerHeight;
-      const shiftY = Math.max(-18, Math.min(18, centerOffset * 24));
+      const shiftY = Math.max(-16, Math.min(16, centerOffset * 20));
       watermarkParallax.style.transform = `translateY(${shiftY.toFixed(1)}px)`;
     }
-
-    if (ganeshaMedallion) {
-      const shift = Math.min(16, scrollY * 0.035);
-      ganeshaMedallion.style.transform = `translateY(${shift.toFixed(1)}px)`;
-    }
-
-    let currentId = sections[0] ? sections[0].id : '';
-    const marker = window.innerHeight * 0.42;
-    sections.forEach((sec) => {
-      const top = sec.getBoundingClientRect().top;
-      if (top <= marker) {
-        currentId = sec.id;
-      }
-    });
-    navDots.forEach((dot) => {
-      dot.classList.toggle('active', dot.dataset.section === currentId);
-    });
   }
 
   window.addEventListener(
@@ -329,15 +308,10 @@
       secsEl.textContent = '00';
       return;
     }
-    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    const m = Math.floor((diff / (1000 * 60)) % 60);
-    const s = Math.floor((diff / 1000) % 60);
-
-    daysEl.textContent = String(d).padStart(2, '0');
-    hoursEl.textContent = String(h).padStart(2, '0');
-    minsEl.textContent = String(m).padStart(2, '0');
-    secsEl.textContent = String(s).padStart(2, '0');
+    daysEl.textContent = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
+    hoursEl.textContent = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+    minsEl.textContent = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, '0');
+    secsEl.textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
   }
   updateCountdown();
   window.setInterval(updateCountdown, 1000);
@@ -347,22 +321,22 @@
     const ics = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//Jagriti Anurag Wedding//EN',
+      'PRODID:-//Jagruti Anurag Wedding//EN',
       'BEGIN:VEVENT',
-      'UID:haldi-mehndi-20270306@jagriti-anurag',
+      'UID:haldi-mehndi-20270306@jagruti-anurag',
       'DTSTAMP:20261215T090000Z',
       'DTSTART:20270306T053000Z',
       'DTEND:20270306T163000Z',
-      'SUMMARY:Jagriti & Anurag — Haldi, Mehndi & Sangeet Ceremony',
+      'SUMMARY:Jagruti & Anurag — Haldi, Mehndi & Sangeet Ceremony',
       'LOCATION:Akshay Guest House, Akshay Colony, Manch Gaon, Mount Abu (Rajasthan)',
       'DESCRIPTION:Haldi 11:00 AM | Mehndi 4:00 PM | Sangeet 6:00 PM Onwards',
       'END:VEVENT',
       'BEGIN:VEVENT',
-      'UID:shubh-vivah-20270309@jagriti-anurag',
+      'UID:shubh-vivah-20270309@jagruti-anurag',
       'DTSTAMP:20261215T090000Z',
       'DTSTART:20270309T143000Z',
       'DTEND:20270309T183000Z',
-      'SUMMARY:Wedding Ceremony — Ayushmati Jagriti weds Chiranjeev Anurag Negi',
+      'SUMMARY:Wedding Ceremony — Ayushmati Jagruti weds Chiranjeev Anurag Negi',
       'LOCATION:Gurukul Garden, Near Sai Baba Mandir, Boundary Road, Meerut Cantt (Uttar Pradesh)',
       'DESCRIPTION:Baraat Arrival 8:00 PM | Wedding Dinner 8:00 PM',
       'END:VEVENT',
@@ -373,7 +347,7 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'Jagriti-Anurag-Wedding-2027.ics';
+    a.download = 'Jagruti-Anurag-Wedding-2027.ics';
     document.body.appendChild(a);
     a.click();
     a.remove();
