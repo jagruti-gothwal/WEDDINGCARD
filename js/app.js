@@ -89,10 +89,10 @@
   window.addEventListener('resize', resizeCanvas);
 
   const PETAL_COLORS = [
-    'rgba(232, 148, 182, 0.72)', // Blush pink petal
-    'rgba(202, 174, 232, 0.68)', // Soft lavender petal
-    'rgba(244, 198, 214, 0.72)', // Pale rose petal
-    'rgba(229, 198, 178, 0.62)'  // Rose-gold shimmer
+    'rgba(218, 72, 98, 0.7)',   // Rajasthani Gulab petal
+    'rgba(242, 168, 62, 0.68)', // Marigold saffron petal
+    'rgba(245, 164, 178, 0.72)', // Soft rose petal
+    'rgba(222, 176, 98, 0.64)'  // Antique temple gold shimmer
   ];
 
   function createPetal(startRandomY) {
@@ -174,7 +174,7 @@
     if (!petalsEnabled) ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
   });
 
-  // ---------- 3D Scalloped Gatefold Unsealing & Cordial Prelude Reveal ----------
+  // ---------- 3D 120-Language Love Rose Bloom & Card Reveal ----------
   let isOpening = false;
   function openInvitation(withAudio) {
     if (isOpening) return;
@@ -182,46 +182,42 @@
 
     if (withAudio) music.play();
 
-    // Beat 1: Break JG seal, swing 3D embossed scalloped doors open outward
+    // Beat 1: Fade HUD & open 3D rose petals wide outward
     gate.classList.add('opening');
-    burstPetals(30);
+    if (window.WeddingRoseGate && typeof window.WeddingRoseGate.bloomOpen === 'function') {
+      window.WeddingRoseGate.bloomOpen();
+    }
+    burstPetals(38);
 
-    // Beat 2: Slide away top/bottom pocket flaps to showcase Cordially Invited linen prelude
-    window.setTimeout(() => {
-      gate.classList.add('card-emerge');
-      burstPetals(18);
-    }, 950);
-
-    // Beat 3: Dissolve smoothly into Main Wedding Suite (Jhoola Arch Hero)
+    // Beat 2: Dissolve smoothly into Main Rajasthani Wedding Card
     window.setTimeout(() => {
       gate.classList.add('fading-out');
       document.body.classList.remove('gate-locked');
       window.scrollTo({ top: 0, behavior: 'instant' });
       triggerVisibleReveals();
       isOpening = false;
-    }, 2050);
+    }, 1200);
   }
+  window.openWeddingInvitation = openInvitation;
 
-  openWithMusicBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    openInvitation(true);
-  });
-  if (envelopeWrapper) {
-    envelopeWrapper.addEventListener('click', () => openInvitation(true));
-  }
-  if (tapSealTrigger) {
-    tapSealTrigger.addEventListener('click', (e) => {
+  if (openWithMusicBtn) {
+    openWithMusicBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       openInvitation(true);
     });
   }
-  openSilentBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    openInvitation(false);
-  });
+  if (openSilentBtn) {
+    openSilentBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openInvitation(false);
+    });
+  }
 
   if (replayEnvelopeBtn) {
     replayEnvelopeBtn.addEventListener('click', () => {
+      if (window.WeddingRoseGate && typeof window.WeddingRoseGate.reset === 'function') {
+        window.WeddingRoseGate.reset();
+      }
       gate.classList.remove('opening', 'card-emerge', 'fading-out');
       document.body.classList.add('gate-locked');
       window.scrollTo({ top: 0, behavior: 'instant' });
