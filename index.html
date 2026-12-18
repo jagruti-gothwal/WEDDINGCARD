@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" href="assets/ja-wax-seal.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Great+Vibes&family=Noto+Serif+Devanagari:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Great+Vibes&family=Noto+Serif+Devanagari:wght@400;500;600&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body class="gate-locked">
@@ -19,15 +19,6 @@
   <!-- Reusable SVG Clip-Paths, Arch Patterns & Vine Rope -->
   <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
     <defs>
-      <!-- Metallic Antique Gold Foil Gradient for Scalloped Gatefold Trim -->
-      <linearGradient id="goldFoilTrim" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#fff4ce" />
-        <stop offset="28%" stop-color="#dfb056" />
-        <stop offset="55%" stop-color="#9e661b" />
-        <stop offset="82%" stop-color="#f3cf82" />
-        <stop offset="100%" stop-color="#b97b25" />
-      </linearGradient>
-
       <linearGradient id="lavenderSky" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="#f7ebd5" />
         <stop offset="48%" stop-color="#fdf4e6" />
@@ -40,26 +31,7 @@
         <path d="M38,16 L38,60 M16,38 L60,38 M22,22 L54,54 M54,22 L22,54" stroke="#c89236" stroke-width="0.65" opacity="0.36" />
       </pattern>
 
-      <!-- Scalloped Lace Gatefold Door Curves (inspired by video cover) -->
-      <clipPath id="scallopDoorLeft" clipPathUnits="objectBoundingBox">
-        <path d="M 0,0 L 0.42,0
-                 C 0.56,0.08 0.64,0.16 0.68,0.23
-                 C 0.78,0.31 0.85,0.40 0.89,0.46
-                 C 0.94,0.50 0.94,0.50 0.89,0.54
-                 C 0.85,0.60 0.78,0.69 0.68,0.77
-                 C 0.64,0.84 0.56,0.92 0.42,1
-                 L 0,1 Z" />
-      </clipPath>
-
-      <clipPath id="scallopDoorRight" clipPathUnits="objectBoundingBox">
-        <path d="M 1,0 L 0.58,0
-                 C 0.44,0.08 0.36,0.16 0.32,0.23
-                 C 0.22,0.31 0.15,0.40 0.11,0.46
-                 C 0.06,0.50 0.06,0.50 0.11,0.54
-                 C 0.15,0.60 0.22,0.69 0.32,0.77
-                 C 0.36,0.84 0.44,0.92 0.58,1
-                 L 1,1 Z" />
-      </clipPath>
+      <!-- Swirling Cloud Motif & Marigold Vine Rope -->
 
       <symbol id="vine-rope" viewBox="0 0 36 320" preserveAspectRatio="none">
         <path d="M18,0 Q14,80 18,160 Q22,240 18,320" fill="none" stroke="#b8833c" stroke-width="1.45" />
@@ -101,6 +73,14 @@
         <!-- Crimson & Gold Tassel Bud -->
         <path d="M14,205 C21,213 21,225 14,234 C7,225 7,213 14,205 Z" fill="#a11d36" />
         <path d="M14,207 C17,214 17,224 14,230 C11,224 11,214 14,207 Z" fill="#ebb765" />
+      </symbol>
+
+      <!-- Traditional Indian Miniature Swirling Cloud Motif -->
+      <symbol id="divine-cloud" viewBox="0 0 220 90">
+        <path d="M18,64 C8,64 4,53 13,47 C10,36 24,28 35,34 C44,18 72,18 82,34 C94,26 114,32 116,45 C132,36 156,42 158,56 C176,52 194,60 190,70 C188,76 172,78 156,76 C128,74 96,76 62,74 C40,74 26,72 18,64 Z"
+              fill="rgba(255, 251, 243, 0.56)" stroke="rgba(168, 134, 96, 0.36)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M36,54 C44,44 62,44 68,54 M96,52 C106,43 122,45 128,55 M144,62 C154,56 168,58 174,64"
+              fill="none" stroke="rgba(168, 134, 96, 0.34)" stroke-width="1.2" stroke-linecap="round" />
       </symbol>
 
       <!-- Delicate Rajasthani Gulab Rose & Marigold-Gold Leaf Sprig -->
@@ -195,25 +175,40 @@
     </defs>
   </svg>
 
-  <!-- Floating Blush, Lavender & Gold Petals Canvas -->
+  <!-- Floating Gulab, Marigold & Temple Gold Petals Canvas -->
   <canvas id="petal-canvas" aria-hidden="true"></canvas>
 
-  <!-- ACT 1: INTERACTIVE 3D "I LOVE YOU" 22,000x IN 120 LANGUAGES OPENING ROSE -->
+  <!-- ACT 1: FULL-SCREEN SLOW-MOTION HAST MILAP INTRO VIDEO -->
   <div id="invitation-gate" class="gatefold-overlay" role="dialog" aria-modal="true" aria-labelledby="gate-invite-heading">
-    <div id="gate-rose-wrap" class="gate-rose-wrap">
-      <canvas id="gate-rose-canvas" aria-label="Interactive 3D Rose woven from I love you 22,000 times in 120 languages — tap petals to open"></canvas>
+    <div class="intro-video-frame">
+      <video
+        id="intro-hast-milap-video"
+        class="intro-video-el"
+        src="assets/hast-milap-intro.mp4"
+        autoplay
+        muted
+        playsinline
+        loop
+        preload="auto"
+      ></video>
+      <div class="intro-video-vignette" aria-hidden="true"></div>
     </div>
 
-    <header class="gate-rose-top">
-      <p class="gate-shloka">॥ शुभ विवाह निमंत्रण ॥</p>
-      <h1 id="gate-invite-heading" class="gate-couple-heading">Jagruti &amp; Anurag</h1>
+    <!-- Top Sacred Blessing Title -->
+    <header class="divine-gate-top">
+      <p class="divine-mantra">॥ ॐ नमः शिवाय &nbsp;•&nbsp; शुभ हस्त मिलाप ॥</p>
+      <h1 id="gate-invite-heading" class="divine-title">Blessed by the Universe</h1>
+      <p class="divine-couple-names">Jagruti &amp; Anurag</p>
     </header>
 
-    <div class="gate-rose-hud">
-      <button id="open-with-music" class="gate-open-btn" type="button">
-        <span>Tap Petals to Open Invitation</span>
-      </button>
-      <button id="open-silent" class="gate-silent" type="button">Open without music</button>
+    <!-- Bottom Open Trigger -->
+    <div class="divine-gate-bottom">
+      <div class="divine-actions">
+        <button id="open-with-music" class="divine-open-btn" type="button">
+          <span>Tap to Open Invitation</span>
+        </button>
+        <button id="open-silent" class="gate-silent" type="button">Open without music</button>
+      </div>
     </div>
   </div>
 
@@ -221,8 +216,8 @@
   <aside id="music-dock" class="music-dock" aria-label="Music controls">
     <div class="music-drawer" id="music-drawer">
       <div class="music-meta">
-        <strong id="track-title">Bindraja • Rajasthani Wedding</strong>
-        <small id="track-sub">Ismail Langa Group • Paused</small>
+        <strong id="track-title">Heri Pheri Baiyya Pakad Le</strong>
+        <small id="track-sub">Traditional Wedding Folk • Paused</small>
       </div>
       <div class="music-btn-row">
         <button id="prev-track-btn" class="disc-sub-btn" type="button" title="Previous Song" aria-label="Previous Song">
@@ -294,7 +289,7 @@
             <i>✦</i> ॥ श्री गणेशाय नमः ॥ <i>✦</i>
           </p>
 
-          <!-- Vertically Stacked Calligraphy: Jagruti Up & Anurag Down -->
+          <!-- Single-Line Horizontal Calligraphy: Jagruti & Anurag -->
           <h1 class="staggered-couple-title reveal" data-anim="bloom" data-delay="80" aria-label="Jagruti & Anurag">
             <span class="name-top">Jagruti</span>
             <span class="name-amp-divider" aria-hidden="true"><i></i><b>&amp;</b><i></i></span>
@@ -494,20 +489,58 @@
         </header>
 
         <div class="couple-bio-pair">
-          <article class="bio-glass-card reveal" data-anim="slide-left">
-            <span class="state-stamp blush-stamp">The Bride</span>
-            <h3>Ayushmati Jagruti</h3>
-            <p><strong>Daughter of</strong> Smt. Lata Devi &amp; Late Shri Kamlesh Gothwal</p>
-            <p><strong>Granddaughter of</strong> Late Shri Laxman Ji Gothwal &amp; Late Smt. Kesar Devi</p>
-            <p class="city-addr">Akshay Guest House, Akshay Colony, Mount Abu</p>
+          <article class="bio-glass-card bio-bride-card reveal" data-anim="slide-left">
+            <svg class="bio-arch-crest" viewBox="0 0 120 26" aria-hidden="true">
+              <path d="M12,18 Q40,18 60,7 Q80,18 108,18" fill="none" stroke="#c89236" stroke-width="1.1" opacity="0.8" />
+              <circle cx="60" cy="6" r="2.6" fill="#a11d36" />
+              <circle cx="42" cy="14" r="1.4" fill="#c89236" />
+              <circle cx="78" cy="14" r="1.4" fill="#c89236" />
+            </svg>
+            <span class="state-stamp blush-stamp">The Bride &nbsp;•&nbsp; वधू</span>
+            <span class="bio-honorific">Ayushmati</span>
+            <h3>Jagruti</h3>
+            <div class="bio-ornament" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+            <div class="bio-lineage-group">
+              <div class="bio-lineage-item">
+                <span class="bio-rel-label">Daughter of</span>
+                <p>Smt. Lata Devi &amp; Late Shri Kamlesh Gothwal</p>
+              </div>
+              <div class="bio-lineage-item">
+                <span class="bio-rel-label">Granddaughter of</span>
+                <p>Late Shri Laxman Ji Gothwal &amp; Late Smt. Kesar Devi</p>
+              </div>
+            </div>
+            <p class="city-addr">
+              <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.5a4.5 4.5 0 0 0-4.5 4.5c0 3.4 4.5 8.5 4.5 8.5s4.5-5.1 4.5-8.5A4.5 4.5 0 0 0 8 1.5Zm0 6a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z" fill="currentColor"/></svg>
+              <span>Akshay Guest House, Akshay Colony, Mount Abu</span>
+            </p>
           </article>
 
-          <article class="bio-glass-card reveal" data-anim="slide-right">
-            <span class="state-stamp lavender-stamp">The Groom</span>
-            <h3>Chiranjeev Anurag Negi</h3>
-            <p><strong>Son of</strong> Smt. Ragni Negi &amp; Shri Vikram Singh Negi</p>
-            <p><strong>Grandson of</strong> Late Shri Kundan Singh Negi &amp; Late Smt. Sundara Devi</p>
-            <p class="city-addr">Village Balma, District Tehri Garhwal</p>
+          <article class="bio-glass-card bio-groom-card reveal" data-anim="slide-right">
+            <svg class="bio-arch-crest" viewBox="0 0 120 26" aria-hidden="true">
+              <path d="M12,18 Q40,18 60,7 Q80,18 108,18" fill="none" stroke="#c89236" stroke-width="1.1" opacity="0.8" />
+              <circle cx="60" cy="6" r="2.6" fill="#6e1427" />
+              <circle cx="42" cy="14" r="1.4" fill="#c89236" />
+              <circle cx="78" cy="14" r="1.4" fill="#c89236" />
+            </svg>
+            <span class="state-stamp lavender-stamp">The Groom &nbsp;•&nbsp; वर</span>
+            <span class="bio-honorific">Chiranjeev</span>
+            <h3>Anurag Negi</h3>
+            <div class="bio-ornament" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+            <div class="bio-lineage-group">
+              <div class="bio-lineage-item">
+                <span class="bio-rel-label">Son of</span>
+                <p>Smt. Ragni Negi &amp; Shri Vikram Singh Negi</p>
+              </div>
+              <div class="bio-lineage-item">
+                <span class="bio-rel-label">Grandson of</span>
+                <p>Late Shri Kundan Singh Negi &amp; Late Smt. Sundara Devi</p>
+              </div>
+            </div>
+            <p class="city-addr">
+              <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.5a4.5 4.5 0 0 0-4.5 4.5c0 3.4 4.5 8.5 4.5 8.5s4.5-5.1 4.5-8.5A4.5 4.5 0 0 0 8 1.5Zm0 6a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z" fill="currentColor"/></svg>
+              <span>Village Balma, District Tehri Garhwal</span>
+            </p>
           </article>
         </div>
       </section>
@@ -530,74 +563,80 @@
           <p class="eyebrow">Subh Vivah &amp; Rituals &nbsp;•&nbsp; 6 &amp; 9 March 2027</p>
         </header>
 
-        <!-- Twin Hanging Silk Scrolls Swaying Gently in Breeze (exact Video-2 style) -->
+        <!-- Twin Hanging Silk Scrolls Unrolling from Top Rod & Swaying Gently -->
         <div class="cloth-banners-pair">
-          <article class="hanging-silk-scroll scroll-sway-a reveal" data-anim="slide-left">
+          <article class="hanging-silk-scroll scroll-sway-a reveal" data-anim="scroll-unroll">
             <div class="scroll-top-rod" aria-hidden="true"></div>
-            <div class="scroll-cloth-body">
-              <span class="scroll-date-num">6<sup>TH</sup></span>
-              <span class="scroll-month">MARCH 2027</span>
+            <div class="scroll-unroll-sheet">
+              <div class="scroll-roll-bar" aria-hidden="true"></div>
+              <div class="scroll-cloth-body">
+                <span class="scroll-date-num">6<sup>TH</sup></span>
+                <span class="scroll-month">MARCH 2027</span>
 
-              <div class="scroll-event">
-                <h3>Haldi</h3>
-                <p>11:00 AM ONWARDS</p>
+                <div class="scroll-event">
+                  <h3>Haldi</h3>
+                  <p>11:00 AM ONWARDS</p>
+                </div>
+                <div class="scroll-dot-rule" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+
+                <div class="scroll-event">
+                  <h3>Mehndi</h3>
+                  <p>4:00 PM</p>
+                </div>
+                <div class="scroll-dot-rule" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+
+                <div class="scroll-event">
+                  <h3>Sangeet</h3>
+                  <p>6:00 PM ONWARDS</p>
+                </div>
+
+                <p class="scroll-venue">Akshay Guest House<br /><small>Akshay Colony, Manch Gaon, Mount Abu</small></p>
+                <a
+                  class="scroll-map-link"
+                  href="https://www.google.com/maps/search/?api=1&query=Akshay+Guest+House+Akshay+Colony+Manch+Gaon+Mount+Abu+Rajasthan"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >View Venue Map ↗</a>
               </div>
-              <div class="scroll-dot-rule" aria-hidden="true"><span></span><i>✦</i><span></span></div>
-
-              <div class="scroll-event">
-                <h3>Mehndi</h3>
-                <p>4:00 PM</p>
-              </div>
-              <div class="scroll-dot-rule" aria-hidden="true"><span></span><i>✦</i><span></span></div>
-
-              <div class="scroll-event">
-                <h3>Sangeet</h3>
-                <p>6:00 PM ONWARDS</p>
-              </div>
-
-              <p class="scroll-venue">Akshay Guest House<br /><small>Akshay Colony, Manch Gaon, Mount Abu</small></p>
-              <a
-                class="scroll-map-link"
-                href="https://www.google.com/maps/search/?api=1&query=Akshay+Guest+House+Akshay+Colony+Manch+Gaon+Mount+Abu+Rajasthan"
-                target="_blank"
-                rel="noopener noreferrer"
-              >View Venue Map ↗</a>
+              <div class="scroll-marigold-fringe" aria-hidden="true"></div>
             </div>
-            <div class="scroll-marigold-fringe" aria-hidden="true"></div>
           </article>
 
-          <article class="hanging-silk-scroll scroll-sway-b reveal" data-anim="slide-right">
+          <article class="hanging-silk-scroll scroll-sway-b reveal" data-anim="scroll-unroll" data-delay="180">
             <div class="scroll-top-rod" aria-hidden="true"></div>
-            <div class="scroll-cloth-body">
-              <span class="scroll-date-num">9<sup>TH</sup></span>
-              <span class="scroll-month">MARCH 2027</span>
+            <div class="scroll-unroll-sheet">
+              <div class="scroll-roll-bar" aria-hidden="true"></div>
+              <div class="scroll-cloth-body">
+                <span class="scroll-date-num">9<sup>TH</sup></span>
+                <span class="scroll-month">MARCH 2027</span>
 
-              <div class="scroll-event">
-                <h3>Baraat</h3>
-                <p>8:00 PM ARRIVAL</p>
+                <div class="scroll-event">
+                  <h3>Baraat</h3>
+                  <p>8:00 PM ARRIVAL</p>
+                </div>
+                <div class="scroll-dot-rule" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+
+                <div class="scroll-event">
+                  <h3>Shubh Vivah</h3>
+                  <p>SACRED PHERAS</p>
+                </div>
+                <div class="scroll-dot-rule" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+
+                <div class="scroll-event">
+                  <h3>Wedding Dinner</h3>
+                  <p>8:00 PM ONWARDS</p>
+                </div>
+
+                <p class="scroll-venue">Gurukul Garden<br /><small>Near Sai Baba Mandir, Meerut Cantt (UP)</small></p>
+                <a
+                  class="scroll-map-link"
+                  href="https://www.google.com/maps/search/?api=1&query=Gurukul+Garden+Near+Sai+Baba+Mandir+Boundary+Road+Meerut+Cantt+Uttar+Pradesh"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >View Venue Map ↗</a>
               </div>
-              <div class="scroll-dot-rule" aria-hidden="true"><span></span><i>✦</i><span></span></div>
-
-              <div class="scroll-event">
-                <h3>Shubh Vivah</h3>
-                <p>SACRED PHERAS</p>
-              </div>
-              <div class="scroll-dot-rule" aria-hidden="true"><span></span><i>✦</i><span></span></div>
-
-              <div class="scroll-event">
-                <h3>Wedding Dinner</h3>
-                <p>8:00 PM ONWARDS</p>
-              </div>
-
-              <p class="scroll-venue">Gurukul Garden<br /><small>Near Sai Baba Mandir, Meerut Cantt (UP)</small></p>
-              <a
-                class="scroll-map-link"
-                href="https://www.google.com/maps/search/?api=1&query=Gurukul+Garden+Near+Sai+Baba+Mandir+Boundary+Road+Meerut+Cantt+Uttar+Pradesh"
-                target="_blank"
-                rel="noopener noreferrer"
-              >View Venue Map ↗</a>
+              <div class="scroll-marigold-fringe" aria-hidden="true"></div>
             </div>
-            <div class="scroll-marigold-fringe" aria-hidden="true"></div>
           </article>
         </div>
 
@@ -682,31 +721,76 @@
         </div>
 
         <div class="family-editorial-grid">
-          <article class="fam-linen-item reveal" data-anim="fade-up" data-delay="40">
-            <h4>Welcoming You</h4>
-            <p>Vimala Devi – Kiran Kumar Gothwal<br />Mamta – Late Dr. Dinesh Gothwal<br />Shivangi – Dr. Rakesh Gothwal</p>
+          <article class="fam-linen-item fam-linen-featured reveal" data-anim="fade-up" data-delay="40">
+            <div class="fam-card-head">
+              <span class="fam-hindi-tag">॥ स्वागतकर्ता ॥</span>
+              <h4>Welcoming You</h4>
+              <div class="fam-ornament" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+            </div>
+            <ul class="fam-couple-list">
+              <li>Vimala Devi <span class="fam-dash">&ndash;</span> Kiran Kumar Gothwal</li>
+              <li>Mamta <span class="fam-dash">&ndash;</span> Late Dr. Dinesh Gothwal</li>
+              <li>Shivangi <span class="fam-dash">&ndash;</span> Dr. Rakesh Gothwal</li>
+            </ul>
           </article>
 
-          <article class="fam-linen-item reveal" data-anim="fade-up" data-delay="90">
-            <h4>Special Inviters</h4>
-            <p>Kanta – Mahendra Arya · Harsha – Anil Chawand · Sangeeta – Arvind Kunwal · Juhi – Rakesh Verma · Vedika – Prem Patel</p>
+          <article class="fam-linen-item fam-linen-featured reveal" data-anim="fade-up" data-delay="90">
+            <div class="fam-card-head">
+              <span class="fam-hindi-tag">॥ स्नेही निमंत्रक ॥</span>
+              <h4>Special Inviters</h4>
+              <div class="fam-ornament" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+            </div>
+            <div class="fam-chip-group">
+              <span class="fam-couple-chip">Kanta &ndash; Mahendra Arya</span>
+              <span class="fam-couple-chip">Harsha &ndash; Anil Chawand</span>
+              <span class="fam-couple-chip">Sangeeta &ndash; Arvind Kunwal</span>
+              <span class="fam-couple-chip">Juhi &ndash; Rakesh Verma</span>
+              <span class="fam-couple-chip">Vedika &ndash; Prem Patel</span>
+            </div>
           </article>
 
           <article class="fam-linen-item reveal" data-anim="fade-up" data-delay="140">
-            <h4>With Love</h4>
-            <p>Tanmay, Bhavya, Tushar, Deepan, Bhavin &amp; Ayan</p>
+            <div class="fam-card-head">
+              <span class="fam-hindi-tag">॥ सस्नेह ॥</span>
+              <h4>With Love</h4>
+              <div class="fam-ornament" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+            </div>
+            <div class="fam-name-pills">
+              <span>Tanmay</span>
+              <span>Bhavya</span>
+              <span>Tushar</span>
+              <span>Deepan</span>
+              <span>Bhavin</span>
+              <span>Ayan</span>
+            </div>
           </article>
 
           <article class="fam-linen-item reveal" data-anim="fade-up" data-delay="190">
-            <h4>From the Maternal Family</h4>
-            <p>Blessings of Nana-Nani, affection of Mama-Mausi — adorned by the loving bonds of the maternal family.</p>
+            <div class="fam-card-head">
+              <span class="fam-hindi-tag">॥ ननिहाल पक्ष ॥</span>
+              <h4>From the Maternal Family</h4>
+              <div class="fam-ornament" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+            </div>
+            <p class="fam-maternal-text">Blessings of <em>Nana-Nani</em>, affection of <em>Mama-Mausi</em> — adorned by the loving bonds of the maternal family.</p>
           </article>
         </div>
 
         <div class="kids-linen-note reveal" data-anim="bloom">
-          <span class="eyebrow">Little Ones’ Special Request</span>
+          <div class="kids-badge-row">
+            <span class="kids-floral-dot" aria-hidden="true">❖</span>
+            <span class="eyebrow">Little Ones’ Special Request</span>
+            <span class="kids-floral-dot" aria-hidden="true">❖</span>
+          </div>
           <p class="kids-quote">“Please do come to our Masi’s wedding!”</p>
-          <p class="kids-byline">With Love – Kiyona (Koo), Manasyu (Miko), Nyomi (Nini) &amp; Shreyansh (Ruru)</p>
+          <p class="kids-byline">
+            <span class="kids-byline-lead">With Love</span>
+            <span class="kids-names-wrap">
+              <span class="kid-pill">Kiyona <em>(Koo)</em></span>
+              <span class="kid-pill">Manasyu <em>(Miko)</em></span>
+              <span class="kid-pill">Nyomi <em>(Nini)</em></span>
+              <span class="kid-pill">Shreyansh <em>(Ruru)</em></span>
+            </span>
+          </p>
         </div>
 
         <!-- Boutique Arched Rose-Gold RSVP & Soundtrack Keepsake -->
@@ -787,7 +871,7 @@
           <div class="soundtrack-capsule">
             <div class="soundtrack-meta">
               <span class="eyebrow">Wedding Soundtrack</span>
-              <p class="playlist-desc" id="footer-track-name">Bindraja • Rajasthani Wedding</p>
+              <p class="playlist-desc" id="footer-track-name">Heri Pheri Baiyya Pakad Le</p>
             </div>
             <button id="footer-music-btn" class="soundtrack-switch-btn" type="button">
               Switch Song
@@ -810,7 +894,7 @@
         </div>
 
         <button id="replay-envelope-btn" class="replay-wreath-btn" type="button">
-          Replay Opening Rose
+          Replay Divine Blessing
         </button>
 
         <div class="closing-palace" aria-hidden="true">
@@ -820,7 +904,6 @@
     </div>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
   <script src="js/music.js"></script>
   <script src="js/app.js"></script>
   <script src="js/flower3d.js"></script>

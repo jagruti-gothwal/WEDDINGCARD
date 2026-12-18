@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <defs>
+    <!-- Champagne Rose-Gold Wax Outer Rim Gradient -->
+    <radialGradient id="waxRimGrad" cx="34%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#fff2e8" />
+      <stop offset="22%" stop-color="#edd0bc" />
+      <stop offset="56%" stop-color="#cfa082" />
+      <stop offset="84%" stop-color="#aa7559" />
+      <stop offset="100%" stop-color="#87543c" />
+    </radialGradient>
+
+    <!-- Recessed Inner Wax Stamp Dish -->
+    <radialGradient id="waxDishGrad" cx="36%" cy="32%" r="70%">
+      <stop offset="0%" stop-color="#f7dfd0" />
+      <stop offset="42%" stop-color="#dfb59a" />
+      <stop offset="78%" stop-color="#c38e70" />
+      <stop offset="100%" stop-color="#9e694d" />
+    </radialGradient>
+
+    <!-- Embossed Raised Ring Bevel -->
+    <linearGradient id="ringBevel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff5ed" />
+      <stop offset="45%" stop-color="#e3b89b" />
+      <stop offset="100%" stop-color="#8b5940" />
+    </linearGradient>
+
+    <!-- Embossed JA Monogram Metallic Fill -->
+    <linearGradient id="monoGold" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#fff6ef" />
+      <stop offset="30%" stop-color="#ecc7ae" />
+      <stop offset="68%" stop-color="#c89274" />
+      <stop offset="100%" stop-color="#8e5a42" />
+    </linearGradient>
+
+    <!-- Subtle Soft Emboss Shadow Filter -->
+    <filter id="waxShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="1.6" dy="2.8" stdDeviation="1.8" flood-color="#4a2216" flood-opacity="0.52" />
+      <feDropShadow dx="-1" dy="-1.2" stdDeviation="0.9" flood-color="#fff8f2" flood-opacity="0.65" />
+    </filter>
+
+    <filter id="ringShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0.8" dy="1.6" stdDeviation="1.1" flood-color="#4f2619" flood-opacity="0.45" />
+    </filter>
+  </defs>
+
+  <!-- Organic Hand-Stamped Molten Wax Silhouette -->
+  <path
+    d="M120,10
+       C146,10 165,24 185,35
+       C206,46 222,66 226,90
+       C231,115 228,136 222,158
+       C216,181 198,200 176,212
+       C154,225 138,231 116,229
+       C92,227 72,219 52,205
+       C31,190 18,170 14,144
+       C10,120 12,96 22,74
+       C33,50 48,32 72,22
+       C90,14 103,10 120,10 Z"
+    fill="url(#waxRimGrad)"
+    stroke="#f7e3d4"
+    stroke-width="1.2"
+    stroke-opacity="0.55"
+  />
+
+  <!-- Soft Molten Wax Highlight Arc -->
+  <path
+    d="M44,72 C56,42 86,23 122,22 C152,21 178,34 195,54"
+    fill="none"
+    stroke="rgba(255, 248, 242, 0.55)"
+    stroke-width="3.2"
+    stroke-linecap="round"
+  />
+
+  <!-- Inner Stamped Circular Basin -->
+  <circle cx="120" cy="120" r="82" fill="url(#waxDishGrad)" stroke="rgba(104, 58, 39, 0.35)" stroke-width="2" />
+
+  <!-- Outer Raised Double Wax Ring -->
+  <circle cx="120" cy="120" r="78" fill="none" stroke="url(#ringBevel)" stroke-width="4.2" filter="url(#ringShadow)" />
+  <circle cx="120" cy="120" r="71" fill="none" stroke="url(#ringBevel)" stroke-width="2" opacity="0.88" />
+
+  <!-- Subtle Wax Swirl Texture Lines -->
+  <path d="M68,94 Q96,74 134,82" fill="none" stroke="rgba(255,244,236,0.18)" stroke-width="1.2" />
+  <path d="M84,168 Q128,178 164,152" fill="none" stroke="rgba(96,50,34,0.14)" stroke-width="1.2" />
+
+  <!-- Embossed Serif Interlocking J & A Monogram -->
+  <g filter="url(#waxShadow)">
+    <!-- Letter J (Left, graceful hooked serif) -->
+    <path
+      d="M78,76 L112,76 L112,82 L102,83 L102,138
+         C102,155 92,167 76,167
+         C63,167 54,159 54,148
+         C54,140 60,134 67,134
+         C73,134 78,139 78,145
+         C78,149 76,152 73,154
+         C75,157 78,158 81,158
+         C87,158 90,151 90,139
+         L90,83 L78,82 Z"
+      fill="url(#monoGold)"
+      stroke="#fff2e8"
+      stroke-width="0.9"
+      stroke-opacity="0.55"
+    />
+
+    <!-- Letter A (Right, classic Roman serif) -->
+    <path
+      d="M140,76 L151,76 L181,157 L190,158 L190,164 L158,164 L158,158 L167,157 L159,134 L126,134 L118,157 L127,158 L127,164 L103,164 L103,158 L110,157 L140,76 Z
+         M143,92 L129,127 L156,127 Z"
+      fill="url(#monoGold)"
+      fill-rule="evenodd"
+      stroke="#fff2e8"
+      stroke-width="0.9"
+      stroke-opacity="0.55"
+    />
+  </g>
+</svg>
+

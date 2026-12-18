@@ -7,16 +7,16 @@
 
   const TRACKS = [
     {
+      id: 'heri-pheri-baiyya',
+      title: 'Heri Pheri Baiyya Pakad Le',
+      subtitle: 'Traditional Wedding Folk',
+      file: 'Heri pheri baiyya pakad le....mp3'
+    },
+    {
       id: 'bindraja',
       title: 'Bindraja • Rajasthani Wedding',
       subtitle: 'Ismail Langa Group • Folk Song',
       file: 'BINDRAJA  बिंदराजा  ISMAIL LANGA GROUP  JAGIRDAR RV  RAJASTHANI WEDDING SONG.mp3'
-    },
-    {
-      id: 'uttarakhandi-fusion',
-      title: 'Uttarakhandi & Rajasthani Mashup',
-      subtitle: 'Pahadi & Rajasthani Folk Fusion',
-      file: 'Uttarakhandi & Rajasthani EDM Mashup _ Folk Fusion _ Pitamber Verma ,Ravindra Kandari ,Nikhil Bisht [NucF6y-eNqY].mp3'
     }
   ];
 

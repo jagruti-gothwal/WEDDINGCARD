@@ -4,8 +4,7 @@
   const music = new window.WeddingMusicEngine();
 
   const gate = document.getElementById('invitation-gate');
-  const envelopeWrapper = document.getElementById('envelope-wrapper');
-  const tapSealTrigger = document.getElementById('tap-seal-trigger');
+  const introVideo = document.getElementById('intro-hast-milap-video');
   const openWithMusicBtn = document.getElementById('open-with-music');
   const openSilentBtn = document.getElementById('open-silent');
   const replayEnvelopeBtn = document.getElementById('replay-envelope-btn');
@@ -24,7 +23,6 @@
   const trackTitleEl = document.getElementById('track-title');
   const trackSubEl = document.getElementById('track-sub');
   const portraitParallax = document.getElementById('portrait-parallax');
-  const watermarkParallax = document.getElementById('watermark-parallax');
 
   // ---------- Music UI Sync ----------
   function syncMusicUI(state) {
@@ -174,7 +172,19 @@
     if (!petalsEnabled) ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
   });
 
-  // ---------- 3D 120-Language Love Rose Bloom & Card Reveal ----------
+  // ---------- Full-Screen Slow-Motion Hast Milap Video & Card Reveal ----------
+  const SLOW_SPEED = 0.5;
+  function applySlowPlayback() {
+    if (!introVideo) return;
+    introVideo.defaultPlaybackRate = SLOW_SPEED;
+    introVideo.playbackRate = SLOW_SPEED;
+  }
+  if (introVideo) {
+    applySlowPlayback();
+    introVideo.addEventListener('loadedmetadata', applySlowPlayback);
+    introVideo.addEventListener('play', applySlowPlayback);
+  }
+
   let isOpening = false;
   function openInvitation(withAudio) {
     if (isOpening) return;
@@ -182,93 +192,95 @@
 
     if (withAudio) music.play();
 
-    // Beat 1: Fade HUD & open 3D rose petals wide outward
+    // Beat 1: Fade HUD & burst petals
     gate.classList.add('opening');
-    if (window.WeddingRoseGate && typeof window.WeddingRoseGate.bloomOpen === 'function') {
-      window.WeddingRoseGate.bloomOpen();
-    }
-    burstPetals(38);
+    burstPetals(42);
 
     // Beat 2: Dissolve smoothly into Main Rajasthani Wedding Card
     window.setTimeout(() => {
       gate.classList.add('fading-out');
+      if (introVideo) introVideo.pause();
       document.body.classList.remove('gate-locked');
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      window.scrollTo(0, 0);
       triggerVisibleReveals();
       isOpening = false;
-    }, 1200);
+    }, 950);
   }
-  window.openWeddingInvitation = openInvitation;
 
-  if (openWithMusicBtn) {
-    openWithMusicBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      openInvitation(true);
-    });
-  }
-  if (openSilentBtn) {
-    openSilentBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      openInvitation(false);
-    });
-  }
+if (gate) {
+  gate.addEventListener('click', () => openInvitation(true));
+}
+if (openWithMusicBtn) {
+  openWithMusicBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    openInvitation(true);
+  });
+}
+if (openSilentBtn) {
+  openSilentBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    openInvitation(false);
+  });
+}
 
   if (replayEnvelopeBtn) {
     replayEnvelopeBtn.addEventListener('click', () => {
-      if (window.WeddingRoseGate && typeof window.WeddingRoseGate.reset === 'function') {
-        window.WeddingRoseGate.reset();
-      }
-      gate.classList.remove('opening', 'card-emerge', 'fading-out');
+      gate.classList.remove('opening', 'fading-out');
       document.body.classList.add('gate-locked');
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (introVideo) {
+        introVideo.currentTime = 0;
+        applySlowPlayback();
+        introVideo.play().catch(() => {});
+      }
+      window.scrollTo(0, 0);
     });
   }
 
-  // ---------- Scroll Reveal & Loop Timeline Drawing ----------
-  const revealEls = Array.from(document.querySelectorAll('.reveal'));
-  const journeyBand = document.querySelector('.journey-band');
+// ---------- Scroll Reveal & Loop Timeline Drawing ----------
+const revealEls = Array.from(document.querySelectorAll('.reveal'));
+const journeyBand = document.querySelector('.journey-band');
 
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const el = entry.target;
-          if (el.classList.contains('journey-band')) {
-            el.classList.add('route-drawn');
-          } else {
-            const delay = Number(el.dataset.delay || 0);
-            window.setTimeout(() => el.classList.add('is-visible'), delay);
-          }
-          revealObserver.unobserve(el);
+const revealObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        if (el.classList.contains('journey-band')) {
+          el.classList.add('route-drawn');
+        } else {
+          const delay = Number(el.dataset.delay || 0);
+          window.setTimeout(() => el.classList.add('is-visible'), delay);
         }
-      });
-    },
-    { threshold: 0.1, rootMargin: '0px 0px -24px 0px' }
-  );
-
-  revealEls.forEach((el) => revealObserver.observe(el));
-  if (journeyBand) revealObserver.observe(journeyBand);
-
-  function triggerVisibleReveals() {
-    revealEls.forEach((el) => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.94 && rect.bottom > 0) {
-        const delay = Number(el.dataset.delay || 0);
-        window.setTimeout(() => el.classList.add('is-visible'), delay);
+        revealObserver.unobserve(el);
       }
     });
-  }
+  },
+  { threshold: 0.1, rootMargin: '0px 0px -24px 0px' }
+);
 
-  // ---------- Smooth Parallax on Scroll ----------
-  let lastScrollY = window.scrollY;
-  let scrollRafPending = false;
+revealEls.forEach((el) => revealObserver.observe(el));
+if (journeyBand) revealObserver.observe(journeyBand);
 
-  function updateOnScroll() {
-    scrollRafPending = false;
-    const scrollY = window.scrollY;
-    const delta = Math.abs(scrollY - lastScrollY);
-    lastScrollY = scrollY;
-    scrollBoost = Math.min(8, scrollBoost + delta * 0.045);
+function triggerVisibleReveals() {
+  revealEls.forEach((el) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.94 && rect.bottom > 0) {
+      const delay = Number(el.dataset.delay || 0);
+      window.setTimeout(() => el.classList.add('is-visible'), delay);
+    }
+  });
+}
+
+// ---------- Smooth Parallax on Scroll ----------
+let lastScrollY = window.scrollY;
+let scrollRafPending = false;
+
+function updateOnScroll() {
+  scrollRafPending = false;
+  const scrollY = window.scrollY;
+  const delta = Math.abs(scrollY - lastScrollY);
+  lastScrollY = scrollY;
+  scrollBoost = Math.min(8, scrollBoost + delta * 0.045);
 
     if (portraitParallax) {
       const rect = portraitParallax.getBoundingClientRect();
@@ -276,85 +288,78 @@
       const shiftY = Math.max(-14, Math.min(14, centerOffset * -18));
       portraitParallax.style.transform = `translateY(${shiftY.toFixed(1)}px)`;
     }
-
-    if (watermarkParallax) {
-      const rect = watermarkParallax.getBoundingClientRect();
-      const centerOffset = (rect.top + rect.height / 2 - window.innerHeight / 2) / window.innerHeight;
-      const shiftY = Math.max(-16, Math.min(16, centerOffset * 20));
-      watermarkParallax.style.transform = `translateY(${shiftY.toFixed(1)}px)`;
-    }
   }
 
-  window.addEventListener(
-    'scroll',
-    () => {
-      if (!scrollRafPending) {
-        scrollRafPending = true;
-        window.requestAnimationFrame(updateOnScroll);
-      }
-    },
-    { passive: true }
-  );
-
-  // ---------- Live Countdown to March 9, 2027, 8:00 PM IST ----------
-  const targetTime = new Date('2027-03-09T20:00:00+05:30').getTime();
-  const daysEl = document.getElementById('cd-days');
-  const hoursEl = document.getElementById('cd-hours');
-  const minsEl = document.getElementById('cd-mins');
-  const secsEl = document.getElementById('cd-secs');
-
-  function updateCountdown() {
-    const diff = targetTime - Date.now();
-    if (diff <= 0) {
-      daysEl.textContent = '00';
-      hoursEl.textContent = '00';
-      minsEl.textContent = '00';
-      secsEl.textContent = '00';
-      return;
+window.addEventListener(
+  'scroll',
+  () => {
+    if (!scrollRafPending) {
+      scrollRafPending = true;
+      window.requestAnimationFrame(updateOnScroll);
     }
-    daysEl.textContent = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
-    hoursEl.textContent = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
-    minsEl.textContent = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, '0');
-    secsEl.textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+  },
+  { passive: true }
+);
+
+// ---------- Live Countdown to March 9, 2027, 8:00 PM IST ----------
+const targetTime = new Date('2027-03-09T20:00:00+05:30').getTime();
+const daysEl = document.getElementById('cd-days');
+const hoursEl = document.getElementById('cd-hours');
+const minsEl = document.getElementById('cd-mins');
+const secsEl = document.getElementById('cd-secs');
+
+function updateCountdown() {
+  const diff = targetTime - Date.now();
+  if (diff <= 0) {
+    daysEl.textContent = '00';
+    hoursEl.textContent = '00';
+    minsEl.textContent = '00';
+    secsEl.textContent = '00';
+    return;
   }
-  updateCountdown();
-  window.setInterval(updateCountdown, 1000);
+  daysEl.textContent = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
+  hoursEl.textContent = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+  minsEl.textContent = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, '0');
+  secsEl.textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+}
+updateCountdown();
+window.setInterval(updateCountdown, 1000);
 
-  // ---------- Save the Date (.ics Calendar Download) ----------
-  document.getElementById('save-date-btn').addEventListener('click', () => {
-    const ics = [
-      'BEGIN:VCALENDAR',
-      'VERSION:2.0',
-      'PRODID:-//Jagruti Anurag Wedding//EN',
-      'BEGIN:VEVENT',
-      'UID:haldi-mehndi-20270306@jagruti-anurag',
-      'DTSTAMP:20261215T090000Z',
-      'DTSTART:20270306T053000Z',
-      'DTEND:20270306T163000Z',
-      'SUMMARY:Jagruti & Anurag — Haldi, Mehndi & Sangeet Ceremony',
-      'LOCATION:Akshay Guest House, Akshay Colony, Manch Gaon, Mount Abu (Rajasthan)',
-      'DESCRIPTION:Haldi 11:00 AM | Mehndi 4:00 PM | Sangeet 6:00 PM Onwards',
-      'END:VEVENT',
-      'BEGIN:VEVENT',
-      'UID:shubh-vivah-20270309@jagruti-anurag',
-      'DTSTAMP:20261215T090000Z',
-      'DTSTART:20270309T143000Z',
-      'DTEND:20270309T183000Z',
-      'SUMMARY:Wedding Ceremony — Ayushmati Jagruti weds Chiranjeev Anurag Negi',
-      'LOCATION:Gurukul Garden, Near Sai Baba Mandir, Boundary Road, Meerut Cantt (Uttar Pradesh)',
-      'DESCRIPTION:Baraat Arrival 8:00 PM | Wedding Dinner 8:00 PM',
-      'END:VEVENT',
-      'END:VCALENDAR'
-    ].join('\r\n');
+// ---------- Save the Date (.ics Calendar Download) ----------
+document.getElementById('save-date-btn').addEventListener('click', () => {
+  const ics = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Jagruti Anurag Wedding//EN',
+    'BEGIN:VEVENT',
+    'UID:haldi-mehndi-20270306@jagruti-anurag',
+    'DTSTAMP:20261215T090000Z',
+    'DTSTART:20270306T053000Z',
+    'DTEND:20270306T163000Z',
+    'SUMMARY:Jagruti & Anurag — Haldi, Mehndi & Sangeet Ceremony',
+    'LOCATION:Akshay Guest House, Akshay Colony, Manch Gaon, Mount Abu (Rajasthan)',
+    'DESCRIPTION:Haldi 11:00 AM | Mehndi 4:00 PM | Sangeet 6:00 PM Onwards',
+    'END:VEVENT',
+    'BEGIN:VEVENT',
+    'UID:shubh-vivah-20270309@jagruti-anurag',
+    'DTSTAMP:20261215T090000Z',
+    'DTSTART:20270309T143000Z',
+    'DTEND:20270309T183000Z',
+    'SUMMARY:Wedding Ceremony — Ayushmati Jagruti weds Chiranjeev Anurag Negi',
+    'LOCATION:Gurukul Garden, Near Sai Baba Mandir, Boundary Road, Meerut Cantt (Uttar Pradesh)',
+    'DESCRIPTION:Baraat Arrival 8:00 PM | Wedding Dinner 8:00 PM',
+    'END:VEVENT',
+    'END:VCALENDAR'
+  ].join('\r\n');
 
-    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'Jagruti-Anurag-Wedding-2027.ics';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
-  });
-})();
+  const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Jagruti-Anurag-Wedding-2027.ics';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+});
+}) ();
