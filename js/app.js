@@ -326,26 +326,56 @@ window.addEventListener(
   { passive: true }
 );
 
-// ---------- Live Countdown to March 9, 2027, 8:00 PM IST ----------
+// ---------- Live 3D Flipping Countdown to March 9, 2027, 8:00 PM IST ----------
 const targetTime = new Date('2027-03-09T20:00:00+05:30').getTime();
 const daysEl = document.getElementById('cd-days');
 const hoursEl = document.getElementById('cd-hours');
 const minsEl = document.getElementById('cd-mins');
 const secsEl = document.getElementById('cd-secs');
+const reduceMotionTimer = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function setFlipUnit(el, nextValue) {
+  if (!el) return;
+  if (el.dataset.val === undefined || reduceMotionTimer) {
+    el.dataset.val = nextValue;
+    el.textContent = nextValue;
+    return;
+  }
+  if (el.dataset.val === nextValue) return;
+  el.dataset.val = nextValue;
+
+  const card = el.closest('.cd-col');
+  if (!card) {
+    el.textContent = nextValue;
+    return;
+  }
+
+  card.classList.remove('is-flipping');
+  void card.offsetWidth;
+  card.classList.add('is-flipping');
+
+  window.setTimeout(() => {
+    el.textContent = nextValue;
+  }, 200);
+
+  window.setTimeout(() => {
+    card.classList.remove('is-flipping');
+  }, 470);
+}
 
 function updateCountdown() {
   const diff = targetTime - Date.now();
   if (diff <= 0) {
-    daysEl.textContent = '00';
-    hoursEl.textContent = '00';
-    minsEl.textContent = '00';
-    secsEl.textContent = '00';
+    setFlipUnit(daysEl, '00');
+    setFlipUnit(hoursEl, '00');
+    setFlipUnit(minsEl, '00');
+    setFlipUnit(secsEl, '00');
     return;
   }
-  daysEl.textContent = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
-  hoursEl.textContent = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
-  minsEl.textContent = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, '0');
-  secsEl.textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+  setFlipUnit(daysEl, String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0'));
+  setFlipUnit(hoursEl, String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0'));
+  setFlipUnit(minsEl, String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, '0'));
+  setFlipUnit(secsEl, String(Math.floor((diff / 1000) % 60)).padStart(2, '0'));
 }
 updateCountdown();
 window.setInterval(updateCountdown, 1000);

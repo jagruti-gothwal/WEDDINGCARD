@@ -43,7 +43,7 @@ body {
   padding: 0;
   font-family: var(--font-serif);
   color: var(--ink);
-  background: var(--plum-velvet);
+  background: #fdf6ea;
   overflow-x: hidden;
   line-height: 1.66;
   -webkit-font-smoothing: antialiased;
@@ -360,74 +360,21 @@ MINIMALIST FLOATING MUSIC DISC
 }
 
 /* ================================================================
-DESKTOP SIDE-SPACE ROSE VIGNETTES
+BACKGROUND 3D ROSE (22,000x I LOVE YOU IN 120 LANGUAGES)
 ================================================================ */
-.side-rose-margin {
-  display: none;
+.bg-love-rose-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, #fffcf7 0%, #fae9d8 54%, #f0d3c2 100%);
 }
 
-@media (min-width: 980px) {
-  .side-rose-margin {
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    width: calc((100vw - 650px) * 0.5);
-    max-width: 260px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 36px 12px;
-    pointer-events: none;
-    z-index: 6;
-    opacity: 0.92;
-  }
-
-  .side-rose-left {
-    left: 0;
-    align-items: flex-start;
-  }
-
-  .side-rose-right {
-    right: 0;
-    align-items: flex-end;
-  }
-
-  .side-rose-svg {
-    width: min(176px, 90%);
-    height: auto;
-    filter: drop-shadow(0 12px 24px rgba(18, 4, 18, 0.45));
-    animation: gentle-breeze 7.5s ease-in-out infinite;
-  }
-
-  .side-rose-right .side-rose-svg {
-    transform: scaleX(-1);
-    animation: sideRoseMirrorSway 8.2s ease-in-out 0.8s infinite;
-  }
-
-  .side-rose-lower {
-    width: min(145px, 78%);
-    opacity: 0.78;
-  }
-
-  .side-rose-left .side-rose-lower {
-    transform: rotate(10deg);
-  }
-
-  .side-rose-right .side-rose-lower {
-    transform: scaleX(-1) rotate(10deg);
-  }
-}
-
-@keyframes sideRoseMirrorSway {
-
-  0%,
-  100% {
-    transform: scaleX(-1) translateY(0);
-  }
-
-  50% {
-    transform: scaleX(-1) translateY(4px);
-  }
+#bg-love-rose-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 /* ================================================================
@@ -436,16 +383,21 @@ VELVET PLUM FRAME & DECKLE-EDGE COTTON LINEN SHEET
 .plum-outer-frame {
   position: relative;
   z-index: 10;
-  width: min(650px, 100%);
-  margin: 0 auto;
-  padding: 12px;
-  background: #5b0f1f url('../assets/embossed-plum.jpg') center/420px repeat;
-  box-shadow: 0 0 80px rgba(24, 4, 10, 0.65);
+  width: min(650px, calc(100% - 14px));
+  margin: 10px auto;
+  padding: 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(200, 146, 54, 0.62);
+  background: #6d1426 url('../assets/embossed-plum.jpg') center/420px repeat;
+  box-shadow:
+    0 24px 68px rgba(92, 24, 34, 0.22),
+    0 0 42px rgba(214, 142, 128, 0.22);
   transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (min-width: 680px) {
   .plum-outer-frame {
+    width: min(650px, 100%);
     margin: 22px auto;
     padding: 16px;
     border-radius: 18px;
@@ -835,6 +787,125 @@ EDITORIAL LINEN CHAPTERS
   text-align: center;
 }
 
+.linen-chapter-warm {
+  background: linear-gradient(180deg, #f9ecdc 0%, #fdf7ec 55%, #faf0e2 100%);
+}
+
+/* Editorial Storybook Chapter Headers (Light Mode) */
+.chapter-editorial-header {
+  position: relative;
+  text-align: left;
+  margin: 0 auto 24px;
+  padding: 14px 4px 4px;
+  overflow: hidden;
+}
+
+.chapter-editorial-header.ch-compact {
+  margin-bottom: 12px;
+}
+
+.ch-watermark {
+  position: absolute;
+  top: -12px;
+  right: -4px;
+  font-family: 'Noto Serif Devanagari', Georgia, serif;
+  font-size: clamp(3.4rem, 11vw, 5.2rem);
+  font-weight: 600;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(196, 134, 46, 0.18);
+  pointer-events: none;
+  user-select: none;
+  letter-spacing: 0.02em;
+}
+
+.ch-kicker-row {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.ch-hindi {
+  font-family: 'Noto Serif Devanagari', Georgia, serif;
+  font-size: clamp(0.88rem, 2.8vw, 1.02rem);
+  font-weight: 600;
+  color: #c2781a;
+  white-space: nowrap;
+}
+
+.ch-label {
+  font-family: var(--font-caps);
+  font-size: clamp(0.54rem, 1.8vw, 0.64rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.ch-rule {
+  flex: 1;
+  height: 1px;
+  min-width: 24px;
+  background: linear-gradient(90deg, rgba(200, 146, 54, 0.72), rgba(200, 146, 54, 0.08));
+}
+
+.ch-display-title {
+  position: relative;
+  z-index: 2;
+  margin: 0 0 10px;
+  font-family: var(--font-caps);
+  font-size: clamp(1.72rem, 5.8vw, 2.55rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: 0.04em;
+  color: var(--plum-velvet);
+}
+
+.ch-display-title .ch-line {
+  display: block;
+}
+
+.ch-display-title .ch-script {
+  font-family: var(--font-couple);
+  font-size: 1.32em;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0.015em;
+  text-transform: none;
+  color: #b86f19;
+  vertical-align: baseline;
+  padding-left: 2px;
+}
+
+.ch-lead-copy {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  max-width: 470px;
+  font-family: var(--font-serif);
+  font-size: clamp(0.95rem, 2.7vw, 1.06rem);
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+.mountain-chapter-ridge {
+  position: relative;
+  height: 44px;
+  margin-top: -10px;
+  background: linear-gradient(180deg, transparent, rgba(249, 236, 220, 0.6));
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.mountain-chapter-ridge svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .editorial-head {
   margin-bottom: 24px;
 }
@@ -976,43 +1047,103 @@ EDITORIAL LINEN CHAPTERS
 }
 
 .colon-countdown {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  margin-bottom: 18px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(9px, 2.6vw, 15px);
+  max-width: 450px;
+  margin: 0 auto 22px;
+  padding: 0 8px;
+  perspective: 900px;
 }
 
 .cd-col {
-  min-width: 58px;
-  padding: 8px 8px 7px;
-  border-radius: 12px;
-  background: rgba(255, 252, 244, 0.88);
-  border: 1px solid rgba(200, 146, 54, 0.44);
-  box-shadow: 0 6px 16px rgba(92, 24, 34, 0.06);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(14px, 3.6vw, 20px) 6px clamp(12px, 3vw, 16px);
+  border-radius: 18px;
+  background: linear-gradient(180deg, #fffdf7 0%, #fdf5e4 55%, #f9ebd0 100%);
+  border: 1.7px dashed #c79846;
+  box-shadow:
+    0 10px 24px rgba(92, 24, 34, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transform-style: preserve-3d;
+  transform-origin: center center;
 }
 
+/* Punched Side Hinge Notches (Vintage Wedding Flip-Ticket Detail) */
+.cd-col::before,
+.cd-col::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 15px;
+  height: 15px;
+  margin-top: -7.5px;
+  border-radius: 50%;
+  background: #fffcf5;
+  border: 1.6px dashed #c79846;
+  z-index: 2;
+  pointer-events: none;
+  box-shadow: 0 2px 5px rgba(92, 24, 34, 0.06);
+}
+
+.cd-col::before {
+  left: -8.5px;
+}
+
+.cd-col::after {
+  right: -8.5px;
+}
+
+.cd-col.is-flipping {
+  animation: flipTicketTick 0.46s cubic-bezier(0.36, 0.08, 0.42, 1.15);
+}
+
+@keyframes flipTicketTick {
+  0% {
+    transform: perspective(480px) rotateX(0deg);
+  }
+
+  44% {
+    transform: perspective(480px) rotateX(-86deg) scale(0.98);
+    box-shadow: 0 2px 6px rgba(92, 24, 34, 0.14);
+  }
+
+  52% {
+    transform: perspective(480px) rotateX(86deg) scale(0.98);
+  }
+
+  84% {
+    transform: perspective(480px) rotateX(-6deg);
+  }
+
+  100% {
+    transform: perspective(480px) rotateX(0deg);
+  }
+}
+
+.cd-col .flip-num,
 .cd-col span {
   display: block;
   font-family: var(--font-display);
-  font-size: 1.75rem;
-  color: var(--plum-royal);
-  line-height: 1.05;
+  font-size: clamp(1.55rem, 5.8vw, 2.3rem);
+  font-weight: 700;
+  color: #8c0f32;
+  line-height: 1.04;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 .cd-col small {
+  margin-top: 6px;
   font-family: var(--font-caps);
-  font-size: 0.52rem;
-  letter-spacing: 0.1em;
-  color: var(--ink-muted);
+  font-size: clamp(0.46rem, 1.55vw, 0.6rem);
+  letter-spacing: 0.16em;
+  color: #6b4b50;
   text-transform: uppercase;
-}
-
-.cd-sep {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  color: var(--rose-gold);
-  line-height: 1;
+  font-weight: 500;
 }
 
 .cal-days {
@@ -1081,23 +1212,24 @@ EDITORIAL LINEN CHAPTERS
 
 .margin-doodle {
   position: absolute;
-  width: 110px;
+  width: 112px;
   height: auto;
   pointer-events: none;
   z-index: 1;
-  opacity: 0.85;
+  opacity: 0.92;
+  filter: drop-shadow(0 4px 10px rgba(161, 29, 54, 0.08));
 }
 
 .doodle-left {
-  top: 14px;
-  left: -14px;
-  transform: rotate(10deg);
+  top: 172px;
+  left: -10px;
+  transform: rotate(8deg);
 }
 
 .doodle-right {
-  top: 18px;
-  right: -14px;
-  transform: scaleX(-1) rotate(10deg);
+  top: 176px;
+  right: -10px;
+  transform: scaleX(-1) rotate(8deg);
 }
 
 .stacked-date-stamp {
@@ -1115,115 +1247,172 @@ EDITORIAL LINEN CHAPTERS
   letter-spacing: 0.12em;
 }
 
-/* ---------- CHAPTER 3: SPLIT-SCREEN TWO-STATE MAP CARD (Jaipur-Kerala style) ---------- */
-.split-states-section {
-  position: relative;
-  margin: 8px 14px;
+/* 3-Stop Golden Journey Route Map (Mount Abu -> Tehri Garhwal -> Meerut Cantt) */
+.golden-route-journey {
+  margin: 4px auto 22px;
+  padding: 0 4px;
+}
+
+.golden-route-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.golden-route-path {
+  stroke-dasharray: 520;
+  stroke-dashoffset: 520;
+  transition: stroke-dashoffset 2s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+
+.journey-band.route-drawn .golden-route-path {
+  stroke-dashoffset: 0;
+}
+
+.route-diya-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: havanAuraPulse 2.4s ease-in-out infinite;
+}
+
+.golden-route-stops {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: -6px;
   text-align: center;
 }
 
-.split-states-card {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  border-radius: 22px;
-  overflow: hidden;
-  border: 1.3px solid rgba(207, 163, 132, 0.72);
-  box-shadow: 0 18px 42px rgba(65, 30, 60, 0.11);
-}
-
-.split-half {
-  position: relative;
-  padding: 20px 8px 8px;
+.gr-stop {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  min-height: 215px;
+  min-width: 0;
 }
 
-.split-left {
-  background: linear-gradient(170deg, #fdf4e4 0%, #f7e2c1 100%);
-  border-right: 1px solid rgba(255, 255, 255, 0.85);
+.gr-city {
+  font-family: var(--font-display);
+  font-size: clamp(0.86rem, 3vw, 1.15rem);
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.15;
 }
 
-.split-right {
-  background: linear-gradient(170deg, #fcf0ec 0%, #f4d8dc 100%);
+.gr-hindi {
+  margin-top: 2px;
+  font-family: 'Noto Serif Devanagari', Georgia, serif;
+  font-size: clamp(0.76rem, 2.5vw, 0.96rem);
+  font-weight: 600;
+  color: var(--rose-berry);
+  line-height: 1.2;
 }
 
-.split-city {
-  font-family: var(--font-script);
-  font-size: clamp(1.5rem, 4.8vw, 2.05rem);
-  color: var(--plum-royal);
-  line-height: 1.05;
-}
-
-.split-state {
+.gr-meta {
+  margin-top: 4px;
   font-family: var(--font-caps);
-  font-size: 0.54rem;
-  letter-spacing: 0.2em;
+  font-size: clamp(0.42rem, 1.35vw, 0.54rem);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #546e66;
+  line-height: 1.35;
+}
+
+/* ---------- CHAPTER 2: TWIN ARCHED STATE WATERCOLOR WINDOWS ---------- */
+.split-states-section {
+  position: relative;
+  padding: 34px 22px 26px;
+  text-align: center;
+}
+
+.states-arch-pair {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(10px, 3vw, 18px);
+  align-items: stretch;
+  margin-top: 4px;
+}
+
+.state-arch-window {
+  position: relative;
+  margin: 0;
+  border-radius: 170px 170px 20px 20px;
+  overflow: hidden;
+  border: 1.5px solid rgba(200, 146, 54, 0.78);
+  background: #fdf6e9;
+  box-shadow:
+    inset 0 0 0 4px rgba(255, 253, 248, 0.72),
+    0 16px 36px rgba(92, 24, 34, 0.11);
+  display: flex;
+  flex-direction: column;
+}
+
+.state-arch-window img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 4.2;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.6s ease;
+}
+
+.state-arch-window:hover img {
+  transform: scale(1.04);
+}
+
+.state-arch-cap {
+  padding: 8px 8px 10px;
+  background: linear-gradient(180deg, rgba(255, 252, 246, 0.94), #f8ead2);
+  border-top: 1px solid rgba(200, 146, 54, 0.42);
+  text-align: center;
+}
+
+.sac-tag {
+  display: block;
+  font-family: var(--font-caps);
+  font-size: clamp(0.46rem, 1.5vw, 0.56rem);
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--rose-berry);
   font-weight: 600;
-  margin-bottom: 4px;
 }
 
-.map-pin-wrap {
-  position: relative;
-  z-index: 3;
-  height: 30px;
+.state-arch-cap strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 3.2vw, 1.2rem);
+  font-weight: 500;
+  color: var(--plum-royal);
+  line-height: 1.2;
+}
+
+.states-center-heart {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fffdf8, #fae3d4);
+  border: 1.4px solid rgba(200, 146, 54, 0.85);
+  box-shadow: 0 6px 16px rgba(92, 24, 34, 0.16);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 4px;
-}
-
-.red-pushpin-svg {
-  width: 18px;
-  height: 28px;
-  filter: drop-shadow(0 4px 6px rgba(65, 30, 60, 0.28));
-}
-
-.split-landmark {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  margin-top: 6px;
-}
-
-.split-landmark img {
-  display: block;
-  width: min(175px, 42vw);
-  height: auto;
-  -webkit-mask-image: radial-gradient(ellipse 92% 86% at 50% 54%, #000 58%, transparent 98%);
-  mask-image: radial-gradient(ellipse 92% 86% at 50% 54%, #000 58%, transparent 98%);
-}
-
-.split-heart-route {
-  position: absolute;
-  top: 46px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(350px, 92%);
-  height: 108px;
   pointer-events: none;
-  z-index: 2;
 }
 
-.route-dash {
-  stroke-dasharray: 480;
-  stroke-dashoffset: 480;
-  transition: stroke-dashoffset 2s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.journey-band.route-drawn .route-dash {
-  stroke-dashoffset: 0;
-  stroke-dasharray: 4 4;
+.states-center-heart span {
+  font-size: 0.95rem;
+  color: var(--rose-berry);
+  line-height: 1;
 }
 
 .split-states-caption {
-  margin: 10px 0 0;
+  margin: 14px 0 0;
   font-family: var(--font-caps);
   font-size: 0.58rem;
   letter-spacing: 0.16em;
@@ -1233,24 +1422,17 @@ EDITORIAL LINEN CHAPTERS
 
 /* ---------- CHAPTER 3B: PINKY PROMISE DOODLE & COUPLE BIOS (Separate from States) ---------- */
 .pinky-promise-wrap {
-  max-width: 340px;
-  margin: 0 auto 12px;
+  max-width: min(360px, 86vw);
+  margin: -6px auto 14px;
 }
 
-.pinky-promise-svg {
+.pinky-promise-img {
   display: block;
   width: 100%;
   height: auto;
-}
-
-.promise-thread-path {
-  stroke-dasharray: 420;
-  stroke-dashoffset: 420;
-  transition: stroke-dashoffset 1.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
-}
-
-.pinky-promise-wrap.is-visible .promise-thread-path {
-  stroke-dashoffset: 0;
+  mix-blend-mode: multiply;
+  filter: contrast(1.03) saturate(1.05);
+  animation: gentle-breeze 6.2s ease-in-out infinite;
 }
 
 .couple-bio-pair {
@@ -1793,18 +1975,18 @@ EDITORIAL LINEN CHAPTERS
 /* ---------- CHAPTER 6: CARVED ROYAL WELCOME ARCH & KINDLY RSVP ---------- */
 .welcome-arch-gateway {
   position: relative;
-  max-width: 440px;
-  min-height: 318px;
-  margin: 0 auto 24px;
-  border-radius: 20px;
-  overflow: hidden;
-  border: 1.4px solid rgba(207, 163, 132, 0.72);
-  box-shadow: 0 20px 46px rgba(65, 30, 60, 0.16);
+  max-width: 450px;
+  min-height: 388px;
+  margin: 0 auto 28px;
+  padding: 6px 56px 12px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
-  padding: 46px 20px 10px;
+  text-align: center;
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
 
 .gateway-arch-svg {
@@ -1816,16 +1998,22 @@ EDITORIAL LINEN CHAPTERS
   z-index: 1;
 }
 
-.gateway-corner-vine {
-  position: absolute;
-  top: -12px;
-  right: -14px;
-  width: 112px;
-  height: auto;
-  transform: rotate(-18deg);
-  z-index: 2;
-  pointer-events: none;
-  opacity: 0.92;
+.gateway-top-dome {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.gateway-kalash-crown {
+  position: relative;
+  z-index: 3;
+  width: 42px;
+  height: 32px;
+  margin: 0 auto 58px;
+  filter: drop-shadow(0 2px 5px rgba(45, 8, 16, 0.35));
 }
 
 .gateway-content {
@@ -1836,50 +2024,53 @@ EDITORIAL LINEN CHAPTERS
 }
 
 .gateway-eyebrow {
-  margin: 0 0 4px;
+  margin: 0 0 6px;
   font-family: var(--font-caps);
-  font-size: 0.56rem;
+  font-size: 0.58rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #f3d2df;
+  color: var(--rose-berry);
+  font-weight: 600;
 }
 
 .gateway-welcome-title {
-  margin: 0 0 4px;
+  margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.6rem, 5.4vw, 2.05rem);
+  font-size: clamp(1.18rem, 3.8vw, 1.52rem);
   font-weight: 500;
-  color: #fff6fa;
-  line-height: 1.15;
-  text-shadow: 0 3px 12px rgba(24, 8, 22, 0.55);
+  color: #fff9f0;
+  line-height: 1.06;
+  text-shadow: 0 2px 10px rgba(24, 6, 12, 0.55);
 }
 
 .gateway-welcome-title span {
-  font-family: var(--font-script);
-  font-size: 1.25em;
+  font-family: var(--font-couple);
+  font-size: 1.38em;
   font-weight: 400;
-  color: #f4d3b8;
+  color: #ffe3a8;
 }
 
 .gateway-elders {
-  margin: 0;
+  margin: 0 0 10px;
   font-size: 0.88rem;
   font-style: italic;
-  color: #f0dde6;
+  font-weight: 600;
+  color: var(--plum-royal);
 }
 
 .gateway-procession {
   position: relative;
   z-index: 3;
-  margin-top: 8px;
+  margin-top: 14px;
 }
 
 .gateway-procession img {
   display: block;
-  width: min(170px, 46vw);
+  width: min(210px, 56vw);
   height: auto;
   margin: 0 auto;
-  filter: drop-shadow(0 10px 16px rgba(20, 6, 18, 0.45));
+  mix-blend-mode: multiply;
+  filter: contrast(1.18) brightness(0.96);
 }
 
 .family-editorial-grid {
@@ -2540,8 +2731,8 @@ CHAPTER 5: RAJASTHANI JHAROKHA GULAB & SAPTAPADI SANCTUARY
 .flower-3d-sanctuary {
   position: relative;
   margin: 14px 18px;
-  padding: 30px 18px 26px;
-  border-radius: 210px 210px 24px 24px;
+  padding: 24px 20px 26px;
+  border-radius: 36px 36px 24px 24px;
   text-align: center;
   background: radial-gradient(circle at 50% 38%, #fffdf6 0%, #faeede 56%, #f4dfc9 100%);
   border: 1.5px solid rgba(200, 146, 54, 0.78);
@@ -2563,18 +2754,172 @@ CHAPTER 5: RAJASTHANI JHAROKHA GULAB & SAPTAPADI SANCTUARY
   font-weight: 600;
 }
 
-.vows-gulab-crest {
-  width: 96px;
-  height: 96px;
-  margin: 10px auto 2px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.havan-fire-stage {
+  position: relative;
+  width: min(290px, 84vw);
+  margin: 6px auto 4px;
+  cursor: pointer;
 }
 
-.vows-gulab-crest svg {
+.havan-doodle-svg {
+  display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.havan-aura-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: havanAuraPulse 2.6s ease-in-out infinite;
+}
+
+.havan-flame-group {
+  transform-box: fill-box;
+  transform-origin: 50% 95%;
+}
+
+.flame-outer {
+  transform-box: fill-box;
+  transform-origin: 50% 96%;
+  animation: havanFlameOuter 1.9s ease-in-out infinite;
+}
+
+.flame-mid {
+  transform-box: fill-box;
+  transform-origin: 50% 96%;
+  animation: havanFlameMid 1.45s ease-in-out infinite;
+}
+
+.flame-core {
+  transform-box: fill-box;
+  transform-origin: 50% 96%;
+  animation: havanFlameCore 1.15s ease-in-out infinite;
+}
+
+.havan-wisp {
+  animation: havanWispRise 3.4s ease-in-out infinite;
+}
+
+.wisp-b {
+  animation-delay: 1.5s;
+}
+
+.havan-sparks .spark {
+  animation: havanSparkRise 2.4s ease-out infinite;
+}
+
+.havan-sparks .s2 {
+  animation-delay: 0.55s;
+}
+
+.havan-sparks .s3 {
+  animation-delay: 1.1s;
+}
+
+.havan-sparks .s4 {
+  animation-delay: 1.6s;
+}
+
+.havan-sparks .s5 {
+  animation-delay: 0.85s;
+}
+
+.phera-ember {
+  fill: rgba(200, 146, 54, 0.3);
+  stroke: #b56c20;
+  stroke-width: 1.1;
+  transition: transform 0.35s ease, fill 0.35s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.phera-ember.is-active {
+  fill: #ff7a2e;
+  stroke: #9e1f36;
+  transform: scale(1.45);
+  filter: drop-shadow(0 0 6px rgba(255, 122, 46, 0.8));
+}
+
+@keyframes havanAuraPulse {
+  0%,
+  100% {
+    transform: scale(0.96);
+    opacity: 0.82;
+  }
+
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes havanFlameOuter {
+  0%,
+  100% {
+    transform: scaleY(1) scaleX(1) skewX(-1.5deg);
+  }
+
+  33% {
+    transform: scaleY(1.06) scaleX(0.96) skewX(2deg);
+  }
+
+  66% {
+    transform: scaleY(0.97) scaleX(1.03) skewX(-1deg);
+  }
+}
+
+@keyframes havanFlameMid {
+  0%,
+  100% {
+    transform: scaleY(1) skewX(1.8deg);
+  }
+
+  50% {
+    transform: scaleY(1.09) scaleX(0.94) skewX(-2.2deg);
+  }
+}
+
+@keyframes havanFlameCore {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+
+  50% {
+    transform: scale(1.08, 1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes havanWispRise {
+  0%,
+  100% {
+    transform: translateY(4px) scale(0.95);
+    opacity: 0.25;
+  }
+
+  50% {
+    transform: translateY(-8px) scale(1.05);
+    opacity: 0.65;
+  }
+}
+
+@keyframes havanSparkRise {
+  0% {
+    transform: translateY(8px) scale(0.7);
+    opacity: 0;
+  }
+
+  25% {
+    opacity: 0.95;
+  }
+
+  100% {
+    transform: translateY(-28px) scale(0.35);
+    opacity: 0;
+  }
 }
 
 .rose-3d-hud {
@@ -2977,8 +3322,18 @@ FINAL ACT: ROYAL MAROON & GOLD BOTANICAL WREATH CLOSING
   }
 
   .margin-doodle {
-    width: 88px;
-    opacity: 0.72;
+    width: 86px;
+    opacity: 0.82;
+  }
+
+  .doodle-left {
+    top: 158px;
+    left: -12px;
+  }
+
+  .doodle-right {
+    top: 162px;
+    right: -12px;
   }
 }
 
@@ -2986,8 +3341,13 @@ FINAL ACT: ROYAL MAROON & GOLD BOTANICAL WREATH CLOSING
 @media (prefers-reduced-motion: reduce) {
   .reveal, .hand-shiva, .hand-bride, .divine-cloud, .spark-ring, .rose-golden-halo,
   .hero-florals, .jhoola-assembly, .hero-toran, .courtyard-toran, .hanging-silk-scroll,
-  .scroll-roll-bar, .float-gentle, .float-gentle-alt, .sway-doli, .sway-doli-alt, .wedding-heart {
+  .scroll-roll-bar, .float-gentle, .float-gentle-alt, .sway-doli, .sway-doli-alt, .wedding-heart,
+  .havan-aura-pulse, .flame-outer, .flame-mid, .flame-core, .havan-wisp, .havan-sparks .spark, .pinky-promise-img, .route-diya-pulse, .cd-col.is-flipping {
     animation: none !important; transition: none !important;
+  }
+  .golden-route-path {
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
   }
   .scroll-unroll-sheet {
     clip-path: none !important;

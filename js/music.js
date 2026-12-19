@@ -7,16 +7,16 @@
 
   const TRACKS = [
     {
-      id: 'heri-pheri-baiyya',
-      title: 'Heri Pheri Baiyya Pakad Le',
-      subtitle: 'Traditional Wedding Folk',
-      file: 'Heri pheri baiyya pakad le....mp3'
-    },
-    {
       id: 'bindraja',
       title: 'Bindraja • Rajasthani Wedding',
       subtitle: 'Ismail Langa Group • Folk Song',
       file: 'BINDRAJA  बिंदराजा  ISMAIL LANGA GROUP  JAGIRDAR RV  RAJASTHANI WEDDING SONG.mp3'
+    },
+    {
+      id: 'heri-pheri-baiyya',
+      title: 'Heri Pheri Baiyya Pakad Le',
+      subtitle: 'Traditional Wedding Folk',
+      file: 'Heri pheri baiyya pakad le....mp3'
     }
   ];
 
