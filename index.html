@@ -184,13 +184,16 @@
       <video
         id="intro-hast-milap-video"
         class="intro-video-el"
-        src="assets/hast-milap-intro.mp4"
         autoplay
         muted
         playsinline
+        webkit-playsinline
         loop
         preload="auto"
-      ></video>
+        disableRemotePlayback
+      >
+        <source src="assets/hast-milap-intro.mp4" type="video/mp4" />
+      </video>
       <div class="intro-video-vignette" aria-hidden="true"></div>
     </div>
 

@@ -179,13 +179,39 @@
     introVideo.defaultPlaybackRate = SLOW_SPEED;
     introVideo.playbackRate = SLOW_SPEED;
   }
-  if (introVideo) {
-    applySlowPlayback();
-    introVideo.addEventListener('loadedmetadata', applySlowPlayback);
-    introVideo.addEventListener('play', applySlowPlayback);
-  }
 
   let isOpening = false;
+  function ensureVideoAutoplay() {
+    if (!introVideo || !gate || isOpening || gate.classList.contains('fading-out')) return;
+    introVideo.muted = true;
+    introVideo.defaultMuted = true;
+    introVideo.playsInline = true;
+    introVideo.loop = true;
+    applySlowPlayback();
+    if (introVideo.paused) {
+      const playPromise = introVideo.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise.then(applySlowPlayback).catch(() => {});
+      }
+    }
+  }
+
+  if (introVideo) {
+    introVideo.setAttribute('muted', '');
+    introVideo.setAttribute('playsinline', '');
+    introVideo.setAttribute('webkit-playsinline', '');
+    ensureVideoAutoplay();
+    introVideo.addEventListener('loadedmetadata', ensureVideoAutoplay);
+    introVideo.addEventListener('loadeddata', ensureVideoAutoplay);
+    introVideo.addEventListener('canplay', ensureVideoAutoplay);
+    introVideo.addEventListener('play', applySlowPlayback);
+    introVideo.addEventListener('playing', applySlowPlayback);
+    window.addEventListener('pageshow', ensureVideoAutoplay);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) ensureVideoAutoplay();
+    });
+  }
+
   function openInvitation(withAudio) {
     if (isOpening) return;
     isOpening = true;
@@ -229,8 +255,7 @@ if (openSilentBtn) {
       document.body.classList.add('gate-locked');
       if (introVideo) {
         introVideo.currentTime = 0;
-        applySlowPlayback();
-        introVideo.play().catch(() => {});
+        ensureVideoAutoplay();
       }
       window.scrollTo(0, 0);
     });
