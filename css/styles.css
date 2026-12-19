@@ -3040,8 +3040,9 @@ FINAL ACT: ROYAL MAROON & GOLD BOTANICAL WREATH CLOSING
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 16px;
   filter: hue-rotate(34deg) saturate(1.18);
+  -webkit-mask-image: radial-gradient(ellipse 49% 49% at 50% 50%, #000 80%, rgba(0, 0, 0, 0.85) 88%, transparent 99%);
+  mask-image: radial-gradient(ellipse 49% 49% at 50% 50%, #000 80%, rgba(0, 0, 0, 0.85) 88%, transparent 99%);
 }
 
 .wreath-names {
