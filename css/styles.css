@@ -1976,9 +1976,9 @@ EDITORIAL LINEN CHAPTERS
 .welcome-arch-gateway {
   position: relative;
   max-width: 450px;
-  min-height: 388px;
+  min-height: 412px;
   margin: 0 auto 28px;
-  padding: 6px 56px 12px;
+  padding: 6px 56px 14px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -2004,7 +2004,7 @@ EDITORIAL LINEN CHAPTERS
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: 6px;
+  margin-top: 8px;
 }
 
 .gateway-kalash-crown {
@@ -2012,7 +2012,7 @@ EDITORIAL LINEN CHAPTERS
   z-index: 3;
   width: 42px;
   height: 32px;
-  margin: 0 auto 58px;
+  margin: 0 auto 70px;
   filter: drop-shadow(0 2px 5px rgba(45, 8, 16, 0.35));
 }
 
@@ -2036,10 +2036,10 @@ EDITORIAL LINEN CHAPTERS
 .gateway-welcome-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.18rem, 3.8vw, 1.52rem);
+  font-size: clamp(1.22rem, 4vw, 1.56rem);
   font-weight: 500;
   color: #fff9f0;
-  line-height: 1.06;
+  line-height: 1.08;
   text-shadow: 0 2px 10px rgba(24, 6, 12, 0.55);
 }
 
@@ -2051,8 +2051,8 @@ EDITORIAL LINEN CHAPTERS
 }
 
 .gateway-elders {
-  margin: 0 0 10px;
-  font-size: 0.88rem;
+  margin: 0 0 12px;
+  font-size: 0.86rem;
   font-style: italic;
   font-weight: 600;
   color: var(--plum-royal);
@@ -2061,12 +2061,12 @@ EDITORIAL LINEN CHAPTERS
 .gateway-procession {
   position: relative;
   z-index: 3;
-  margin-top: 14px;
+  margin-top: 38px;
 }
 
 .gateway-procession img {
   display: block;
-  width: min(210px, 56vw);
+  width: min(200px, 54vw);
   height: auto;
   margin: 0 auto;
   mix-blend-mode: multiply;
