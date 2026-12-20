@@ -183,33 +183,42 @@
   let isOpening = false;
   function ensureVideoAutoplay() {
     if (!introVideo || !gate || isOpening || gate.classList.contains('fading-out')) return;
+    // Enforce all properties iOS Safari / WebViews check before allowing autoplay
     introVideo.muted = true;
     introVideo.defaultMuted = true;
+    introVideo.volume = 0;
     introVideo.playsInline = true;
     introVideo.loop = true;
-    applySlowPlayback();
+    introVideo.setAttribute('muted', '');
+    introVideo.setAttribute('playsinline', '');
+    introVideo.setAttribute('webkit-playsinline', '');
+
     if (introVideo.paused) {
       const playPromise = introVideo.play();
       if (playPromise && typeof playPromise.then === 'function') {
         playPromise.then(applySlowPlayback).catch(() => {});
       }
+    } else {
+      applySlowPlayback();
     }
   }
 
   if (introVideo) {
-    introVideo.setAttribute('muted', '');
-    introVideo.setAttribute('playsinline', '');
-    introVideo.setAttribute('webkit-playsinline', '');
     ensureVideoAutoplay();
     introVideo.addEventListener('loadedmetadata', ensureVideoAutoplay);
     introVideo.addEventListener('loadeddata', ensureVideoAutoplay);
     introVideo.addEventListener('canplay', ensureVideoAutoplay);
+    introVideo.addEventListener('canplaythrough', ensureVideoAutoplay);
     introVideo.addEventListener('play', applySlowPlayback);
     introVideo.addEventListener('playing', applySlowPlayback);
     window.addEventListener('pageshow', ensureVideoAutoplay);
+    window.addEventListener('load', ensureVideoAutoplay);
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) ensureVideoAutoplay();
     });
+    // iOS Low Power Mode fallback: retry silently on first touch/pointer
+    document.addEventListener('touchstart', ensureVideoAutoplay, { passive: true, once: true });
+    document.addEventListener('pointerdown', ensureVideoAutoplay, { passive: true, once: true });
   }
 
   function openInvitation(withAudio) {
